@@ -350,36 +350,33 @@ export default function MapPage() {
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Title row + "4 active nearby" */}
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="bk-title !p-0">{t('home.liveMap')}</h2>
-        <span className="meta px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+      {/* Filter chips + "4 active nearby" (the page name "Live Map" is in the top bar) */}
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar flex-1" role="group" aria-label="Map filters">
+          {chips.map(([key, icon, label]) => (
+            <button key={key} type="button" aria-pressed={filter === key} className="chip shrink-0"
+              onClick={() => { setFilter(key); setSelectedId(null) }}>
+              {icon && <Icon name={icon} className={`w-4 h-4 ${filter === key ? '' : 'text-primary'}`} />}
+              {label}
+            </button>
+          ))}
+        </div>
+        <span className="meta shrink-0 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">
           {t('home.activeNearby', { count: shown.length })}
         </span>
-      </div>
-
-      {/* Filter chips */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Map filters">
-        {chips.map(([key, icon, label]) => (
-          <button key={key} type="button" aria-pressed={filter === key} className="chip shrink-0"
-            onClick={() => { setFilter(key); setSelectedId(null) }}>
-            {icon && <Icon name={icon} className={`w-4 h-4 ${filter === key ? '' : 'text-primary'}`} />}
-            {label}
-          </button>
-        ))}
       </div>
 
       {error && <p className="text-red-600 text-sm">{error}</p>}
       {notice && <p className="text-xs text-muted">{notice}</p>}
 
       {/* The map, with the locate button and the preview card floating on it */}
-      <div className="relative h-[calc(100dvh-15.5rem)] min-h-96 rounded-[16px] overflow-hidden border border-outline-variant bg-surface-container isolate">
+      <div className="relative h-[calc(100dvh-14.5rem)] min-h-96 rounded-[16px] overflow-hidden border border-outline-variant bg-surface-container isolate">
         {useGoogle
           ? <GoogleLiveMap {...mapProps} onFail={failRef.current} />
           : <FreeLiveMap {...mapProps} />}
 
         <button type="button" onClick={() => locateRef.current()} aria-label={t('home.centerMe')} data-tip={t('home.centerMe')}
-          className="absolute top-3 right-3 z-[500] w-10 h-10 rounded-full bg-white border border-outline-variant shadow-sm flex items-center justify-center text-on-surface">
+          className="round-btn absolute top-3 right-3 z-[500]">
           <Icon name="locate" className="w-5 h-5" />
         </button>
 

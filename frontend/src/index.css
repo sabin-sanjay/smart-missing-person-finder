@@ -297,23 +297,29 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     border-top: var(--border);
   }
   .nav-item {
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 6px 0 4px;
-    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 4px 0;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px; line-height: 1rem;
     color: var(--color-on-surface-variant);
     transition: color var(--t-fast) ease-out;
   }
-  .nav-item .nav-icon {
-    display: flex; align-items: center; justify-content: center;
-    width: 56px; height: 30px; border-radius: 9999px;
-    transition: background-color var(--t-base) var(--ease-out);
-  }
   .nav-item:hover { color: var(--color-on-surface); }
+  /* the open tab: teal, with a FILLED icon (like the design's filled Material icon) */
   .nav-item[aria-current="page"] { color: var(--color-primary); }
-  .nav-item[aria-current="page"] .nav-icon { background: var(--color-secondary-container); }
+  .nav-item[aria-current="page"] .nav-icon { fill: currentColor; fill-opacity: 0.18; stroke-width: 2.1; }
   .nav-item[aria-current="page"] svg { animation: icon-swap-tab 0.3s var(--ease-out) both; }
-  .nav-item .nav-icon-urgent { background: var(--color-urgent); color: #fff; }
-  .nav-item[aria-current="page"] .nav-icon-urgent { background: var(--color-urgent); box-shadow: 0 0 0 3px var(--color-urgent-container); }
+
+  /* round outlined icon buttons (top bar, map "my location") */
+  .round-btn {
+    width: 40px; height: 40px; border-radius: 9999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--color-surface-lowest); color: var(--color-on-surface);
+    border: var(--border); box-shadow: var(--shadow-sm);
+    transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease-out;
+  }
+  .round-btn:hover { background: var(--color-surface-low); }
+  .round-btn:active { transform: scale(0.97); }
+  .round-btn[aria-current="page"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 
   /* =====================================================================
      EMERGENCY TILES (Home, SOS)
@@ -359,7 +365,7 @@ html.text-xl { font-size: 125%; }
 
 /* High contrast: pure white page, pure black text, strong black borders */
 html.high-contrast body, html.high-contrast .lq-backdrop, html.high-contrast .top-bar { background: #fff; }
-html.high-contrast :is(.bk-sheet, .bk-row, .search-pill, .nav-bar, .call-tile, .bk-input, .bk-btn-ghost, .bk-btn-line, .glass-pill, .lq-pill, .chip) {
+html.high-contrast :is(.bk-sheet, .bk-row, .search-pill, .nav-bar, .round-btn, .call-tile, .bk-input, .bk-btn-ghost, .bk-btn-line, .glass-pill, .lq-pill, .chip) {
   border: 2px solid #000 !important; box-shadow: none !important;
 }
 html.high-contrast .bk-panel { background: #000 !important; color: #fff; box-shadow: none; }

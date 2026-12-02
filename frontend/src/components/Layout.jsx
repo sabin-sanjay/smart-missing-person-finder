@@ -61,59 +61,70 @@ export default function Layout() {
 
   // The items in the bottom menu. To add a menu item later, add a line here.
   // The last item shows "Login" or "Profile" depending on whether you're logged in.
+  // The bottom menu: exactly the 3 tabs of the design (Browse, Map, Post Alert)
   const menuItems = [
-    { to: '/', label: t('nav.home'), icon: 'grid' },
+    { to: '/', label: t('nav.browse'), icon: 'grid' },
     { to: '/map', label: t('nav.map'), icon: 'map' },
-    { to: '/report', label: t('nav.report'), icon: 'addCircle' },
-    session
-      ? { to: '/profile', label: t('nav.profile'), icon: 'user' }
-      : { to: '/login', label: t('nav.login'), icon: 'user' },
+    { to: '/post', label: t('nav.post'), icon: 'addCircle' },
   ]
+
+  // The name in the top bar, next to the teal radar tile (like "Live Map" in the design)
+  const pageTitle =
+    pathname === '/' ? t('nav.browse')
+    : pathname === '/map' ? t('home.liveMap')
+    : pathname === '/post' ? t('nav.post')
+    : pathname.startsWith('/case/') ? t('nav.reportDetail')
+    : pathname.startsWith('/pets') ? t('pets.title')
+    : pathname === '/profile' ? t('nav.profile')
+    : pathname === '/login' ? t('nav.login')
+    : t('app.title')
 
   return (
     <div className="min-h-dvh flex flex-col">
       <div className="lq-backdrop" aria-hidden="true" />
 
-      {/* Top bar (Lookout design): light bar with a thin line under it, a teal
-          logo tile + "Lumen", and two small outlined pills (text size, language).
+      {/* Top bar (Lookout design): teal radar tile + the page name on the left;
+          round outlined buttons on the right: text size, language, account.
           "sticky top-0" keeps it on screen while you scroll. */}
-      <header
-        className="top-bar sticky top-0 z-20"
-        style={{ paddingTop: 'env(safe-area-inset-top)' }}
-      >
-        <div className="flex items-center justify-between gap-2 max-w-xl mx-auto px-4 py-3">
-          <NavLink to="/" className="flex items-center gap-2 min-w-0" aria-label={t('nav.home')}>
+      <header className="top-bar sticky top-0 z-20" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+        <div className="flex items-center justify-between gap-2 max-w-xl mx-auto px-4 pt-4 pb-3">
+          <NavLink to="/" className="flex items-center gap-2 min-w-0" aria-label={t('app.title')}>
             <span className="logo-tile"><Icon name="radar" className="w-[18px] h-[18px]" strokeWidth={2} /></span>
-            <span className="font-display text-[1.25rem] font-semibold leading-none text-on-surface">{t('app.title')}</span>
+            <span key={pageTitle} className="icon-swap font-display text-[1.25rem] font-semibold leading-[26px] text-on-surface truncate">{pageTitle}</span>
           </NavLink>
-          {/* Text size / high contrast ("Aa") */}
-          <label className="relative glass-pill text-xs font-bold px-3 py-1.5 ml-auto" data-tip={t('a11y.label')}>
-            <span aria-hidden="true">Aa</span>
-            <select
-              defaultValue={getA11yMode()}
-              onChange={(e) => applyA11yMode(e.target.value)}
-              aria-label={t('a11y.label')}
-              className="lang-select absolute inset-0 opacity-0 cursor-pointer"
-            >
-              {A11Y_MODES.map((m) => <option key={m} value={m}>{t(`a11y.${m}`)}</option>)}
-            </select>
-          </label>
-          {/* Language menu: the phone's own list pops up (easy on small screens) */}
-          <label className="relative glass-pill text-xs font-semibold px-3 py-1.5 flex items-center gap-1.5" data-tip="Language">
-            <Icon name="globe" className="w-4 h-4" />
-            <span aria-hidden="true">{LANGUAGE_NAMES[i18n.resolvedLanguage] ?? 'English'}</span>
-            <span aria-hidden="true" className="opacity-60">▾</span>
-            <select
-              value={i18n.resolvedLanguage}
-              onChange={(e) => changeLanguage(e.target.value)}
-              aria-label="Language"
-              className="lang-select absolute inset-0 opacity-0 cursor-pointer"
-            >
-              {LANGUAGES.map((code) => (
-                <option key={code} value={code}>{LANGUAGE_NAMES[code]}</option>
-              ))}
-            </select>
-          </label>
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Text size / high contrast ("Aa") */}
+            <label className="round-btn relative text-[13px] font-bold" data-tip={t('a11y.label')}>
+              <span aria-hidden="true">Aa</span>
+              <select
+                defaultValue={getA11yMode()}
+                onChange={(e) => applyA11yMode(e.target.value)}
+                aria-label={t('a11y.label')}
+                className="lang-select absolute inset-0 opacity-0 cursor-pointer"
+              >
+                {A11Y_MODES.map((m) => <option key={m} value={m}>{t(`a11y.${m}`)}</option>)}
+              </select>
+            </label>
+            {/* Language: the phone's own list pops up */}
+            <label className="round-btn relative" data-tip={LANGUAGE_NAMES[i18n.resolvedLanguage] ?? 'Language'}>
+              <Icon name="globe" className="w-5 h-5" />
+              <select
+                value={i18n.resolvedLanguage}
+                onChange={(e) => changeLanguage(e.target.value)}
+                aria-label="Language"
+                className="lang-select absolute inset-0 opacity-0 cursor-pointer"
+              >
+                {LANGUAGES.map((code) => (
+                  <option key={code} value={code}>{LANGUAGE_NAMES[code]}</option>
+                ))}
+              </select>
+            </label>
+            {/* Account: Profile when logged in, otherwise Login */}
+            <NavLink to={session ? '/profile' : '/login'} className="round-btn" aria-label={session ? t('nav.profile') : t('nav.login')}
+              data-tip={session ? t('nav.profile') : t('nav.login')}>
+              <Icon name="user" className="w-5 h-5" />
+            </NavLink>
+          </div>
         </div>
       </header>
 
@@ -132,21 +143,19 @@ export default function Layout() {
         </div>
       </main>
 
-      {/* Bottom menu (Lookout design): a white bar along the bottom edge with an
-          icon + label for each page. The open page is teal, its icon in a soft pill. */}
+      {/* Bottom menu (Lookout design): a white bar along the bottom edge with
+          3 tabs, icon + label. The open tab is teal with a filled icon. */}
       <nav
         aria-label="Primary navigation"
         className="nav-bar fixed inset-x-0 bottom-0 z-30"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <ul className="grid grid-cols-4 max-w-xl mx-auto px-2 py-1">
+        <ul className="grid grid-cols-3 max-w-xl mx-auto px-4 py-2">
           {menuItems.map((item) => (
             <li key={item.to}>
               {/* NavLink knows which page is open (adds aria-current="page"). "end" = Home only on exactly "/". */}
               <NavLink to={item.to} end={item.to === '/'} className="nav-item" data-tip={item.label}>
-                <span className="nav-icon">
-                  <Icon name={item.icon} className="w-[22px] h-[22px]" strokeWidth={1.8} />
-                </span>
+                <Icon name={item.icon} className="nav-icon w-[22px] h-[22px]" strokeWidth={1.8} />
                 <span>{item.label}</span>
               </NavLink>
             </li>

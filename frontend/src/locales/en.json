@@ -8,7 +8,11 @@
     "map": "Map",
     "report": "Report",
     "login": "Login",
-    "profile": "Profile"
+    "profile": "Profile",
+    "browse": "Browse",
+    "post": "Post Alert",
+    "reportDetail": "Report Detail",
+    "account": "Account"
   },
   "common": {
     "loading": "Loading…",
@@ -351,5 +355,23 @@
     "errSave": "Could not save:",
     "posterChip": "Lost pet",
     "posterHelp": "Please help find this pet"
+  },
+  "post": {
+    "title": "Post a missing alert",
+    "intro": "Who is missing? Alerts go to people nearby, starting within 2 km.",
+    "personTitle": "A person",
+    "personText": "A family member or someone you know. Police check the report before alerts go out.",
+    "personBtn": "Report a missing person",
+    "petTitle": "A pet",
+    "petText": "Your dog, cat, bird or other pet. Alerts go out straight away.",
+    "petBtn": "Report a lost pet",
+    "needFamily": "Reporting a person needs a family account.",
+    "switchFamily": "Switch to family account",
+    "needLogin": "Log in first to post an alert.",
+    "login": "Log in",
+    "sightingTitle": "Saw someone or a pet?",
+    "sightingText": "Open their report and tap Sighting, or report what you saw here.",
+    "sightingBtn": "Report a sighting",
+    "myCases": "My reports"
   }
 }
