@@ -48,6 +48,17 @@ def _time_ago(iso_text: str) -> str:
     return f"{days} day{'s' if days != 1 else ''} ago"
 
 
+async def _pet_case_ids(case_ids: set) -> set:
+    """The ids (out of case_ids) that are lost pets. Empty before supabase/017 is run."""
+    if not case_ids:
+        return set()
+    try:
+        rows = await db.select("missing_persons", f"select=id&kind=eq.pet&id=in.({','.join(case_ids)})")
+        return {r["id"] for r in rows}
+    except Exception:
+        return set()
+
+
 def _photo_url(photo_path: str | None) -> str:
     if not photo_path:
         return ""
@@ -59,7 +70,8 @@ def _push_text(r: dict, lang: str = "en") -> dict:
     place = messages.text("near", lang, place=r["last_seen_address"]) if r.get("last_seen_address") else ""
     return {
         "token": r["fcm_token"],
-        "title": messages.text("alert_title", lang, name=name),
+        # a lost pet says "🐾 Lost pet" instead of "🚨 Missing"
+        "title": messages.text("pet_alert_title" if r.get("is_pet") else "alert_title", lang, name=name),
         "body": messages.text("alert_body", lang, ago=messages.time_ago(_minutes_since(r["last_seen_at"]), lang),
                               place=place, km=f"{r['distance_km']:.1f}"),
         "url": f"{config.APP_URL}/case/{r['case_id']}",
@@ -73,7 +85,7 @@ def _sms_text(r: dict) -> str:
     name = r["full_name"] + (f", {r['age']}" if r.get("age") is not None else "")
     place = f" near {r['last_seen_address']}" if r.get("last_seen_address") else ""
     return (
-        f"LUMEN - MISSING PERSON ALERT: {name}. Last seen {r['distance_km']:.1f} km from you{place}. "
+        f"LUMEN - {'LOST PET' if r.get('is_pet') else 'MISSING PERSON'} ALERT: {name}. Last seen {r['distance_km']:.1f} km from you{place}. "
         f"Seen them? {config.APP_URL}/case/{r['case_id']} or call 112"
     )
 
@@ -94,6 +106,11 @@ async def run_alerts_once() -> dict:
         rows = await db.rpc("pending_alert_recipients", {"p_limit": 500}) or []
         if not rows:
             return {"recipients": 0, "push_sent": 0, "sms_sent": 0, "failed": 0}
+
+        # Which of these cases are lost pets? (their alerts are worded differently)
+        pet_ids = await _pet_case_ids({r["case_id"] for r in rows})
+        for r in rows:
+            r["is_pet"] = r["case_id"] in pet_ids
 
         logs: list[dict] = []
         invalid_subscriptions: list[str] = []

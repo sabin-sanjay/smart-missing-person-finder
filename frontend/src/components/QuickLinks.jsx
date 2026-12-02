@@ -22,6 +22,7 @@ export default function QuickLinks() {
   const [counts] = useState(readCounts) // order is fixed while you're on the page (no jumping)
 
   const links = [
+    { to: '/pets', icon: 'paw', title: t('pets.rowTitle'), sub: t('pets.rowText') },
     { to: '/who-is-this', icon: 'scan', title: t('home.whoShort'), sub: t('home.whoShortText') },
     { to: '/found-someone', icon: 'users', title: t('found.rowTitle'), sub: t('found.rowText') },
     { to: '/safety-card', icon: 'scan', title: t('safety.rowTitle'), sub: t('safety.rowText') },

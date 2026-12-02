@@ -19,13 +19,16 @@ export default function SharePosterButton({ c, className = '' }) {
       const { makePoster } = await import('../lib/casePoster.js')
       const url = `${window.location.origin}/case/${c.id}`
       const blob = await makePoster(c, {
-        missing: t('poster.missing'),
-        helpFind: t('poster.helpFind'),
+        // a lost pet gets "LOST PET" / "Please help find this pet"
+        missing: c.kind === 'pet' ? t('pets.posterChip') : t('poster.missing'),
+        helpFind: c.kind === 'pet' ? t('pets.posterHelp') : t('poster.helpFind'),
         lastSeen: t('poster.lastSeen'),
         seen: t('poster.seen'),
         scan: t('poster.scan'),
         emergency: t('poster.emergency'),
-        gender: c.gender ? t(`gender.${c.gender}`) : '',
+        gender: c.kind === 'pet'
+          ? [t(`pets.sp_${c.species || 'other'}`), c.breed, c.colour].filter(Boolean).join(' · ')
+          : c.gender ? t(`gender.${c.gender}`) : '',
       }, url)
       const fileName = `lumen-missing-${c.full_name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.jpg`
       const file = new File([blob], fileName, { type: 'image/jpeg' })

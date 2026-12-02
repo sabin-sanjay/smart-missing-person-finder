@@ -31,7 +31,7 @@ export default function CaseView() {
     // from the public, so those simply come back as "not found".
     supabase
       .from('missing_persons')
-      .select('id, full_name, age, gender, height_cm, description, photo_path, status, last_seen_at, last_seen_address, last_seen_lat, last_seen_lng, created_at, found_at, reported_by')
+      .select('id, full_name, age, gender, height_cm, description, photo_path, status, last_seen_at, last_seen_address, last_seen_lat, last_seen_lng, created_at, found_at, reported_by, kind, species, breed, colour')
       .eq('id', id)
       .maybeSingle()
       .then(({ data }) => {
@@ -53,6 +53,7 @@ export default function CaseView() {
   // The family who reported it and the police can add photos and use the private chat
   const isFamily = Boolean(user && c.reported_by === user.id)
   const isStaff = role === 'police' || role === 'admin'
+  const isPet = c.kind === 'pet' // a lost pet instead of a missing person
 
   // Dates written the local way, e.g. "26/11/2026, 9:30 pm" or the Hindi equivalent
   const date = new Date(c.last_seen_at).toLocaleString(dateLocale(i18n.language))
@@ -94,9 +95,17 @@ export default function CaseView() {
             <Trans i18nKey="case.near" values={{ place: c.last_seen_address }} components={{ b: <strong /> }} />
           )}
         </p>
-        <p className="text-sm text-muted">
-          {[c.gender && t(`gender.${c.gender}`), c.height_cm && `${c.height_cm} cm`].filter(Boolean).join(' · ')}
-        </p>
+        {isPet ? (
+          // A lost pet: species, breed, colour, sex
+          <p className="text-sm text-muted">
+            <span className="bk-chip mr-2">🐾 {t('pets.chip')}</span>
+            {[t(`pets.sp_${c.species || 'other'}`), c.breed, c.colour, c.gender && t(`pets.${c.gender}`)].filter(Boolean).join(' · ')}
+          </p>
+        ) : (
+          <p className="text-sm text-muted">
+            {[c.gender && t(`gender.${c.gender}`), c.height_cm && `${c.height_cm} cm`].filter(Boolean).join(' · ')}
+          </p>
+        )}
         {c.description && <p className="text-sm whitespace-pre-line">{c.description}</p>}
       </section>
 

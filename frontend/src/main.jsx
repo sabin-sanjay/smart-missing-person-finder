@@ -78,6 +78,8 @@ const PoliceDashboard = lazyPage(() => import('./pages/PoliceDashboard.jsx'))
 const PoliceCaseDetail = lazyPage(() => import('./pages/PoliceCaseDetail.jsx'))
 const PoliceAnalytics = lazyPage(() => import('./pages/PoliceAnalytics.jsx'))
 const AdminDashboard = lazyPage(() => import('./pages/AdminDashboard.jsx'))
+const LostPets = lazyPage(() => import('./pages/LostPets.jsx'))
+const ReportPet = lazyPage(() => import('./pages/ReportPet.jsx'))
 const NotFound = lazyPage(() => import('./pages/NotFound.jsx'))
 
 // Shown for a moment while a page's code downloads
@@ -106,6 +108,7 @@ const router = createBrowserRouter([
       { path: 'safety-card', element: page(<SafetyCard />) },
       { path: 'sos', element: page(<Sos />) },
       { path: 'case/:id', element: page(<CaseView />) },
+      { path: 'pets', element: page(<LostPets />) }, // lost pets: anyone can look
       { path: 'login', element: page(<Login />) },
       { path: 'reset-password', element: page(<ResetPassword />) },
 
@@ -114,6 +117,7 @@ const router = createBrowserRouter([
       { path: 'report', element: loggedIn(<ReportSighting />) },
       { path: 'who-is-this', element: loggedIn(<FaceSearch />) },
       { path: 'found-someone', element: loggedIn(<FoundSomeone />) },
+      { path: 'pets/new', element: loggedIn(<ReportPet />) }, // any logged-in user can report a lost pet
 
       // Families (police and admin may also register cases, e.g. walk-in reports)
       { path: 'my-cases', element: loggedIn(<MyCases />, ['family', 'police', 'admin']) },
