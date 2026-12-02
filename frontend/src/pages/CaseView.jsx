@@ -111,7 +111,7 @@ export default function CaseView() {
 
       {c.status === 'active' && (
         <Link to={`/report?case=${c.id}`}
-          className="w-full bk-btn bk-btn-orange !py-4 !text-sm">
+          className="w-full bk-btn bk-btn-urgent !py-4 !text-sm">
           {t('case.iSawThem')}
         </Link>
       )}

@@ -1,1092 +1,465 @@
-/* index.css
-   This one line switches on Tailwind CSS, which lets us style things
-   with short class names like "bg-brand-700" or "p-4" right inside our code. */
+/* index.css: the whole look of the app.
+   Design: "Lookout" (from the user's Google Stitch design).
+     - light, calm page (#F8FAFA) with white cards and thin grey outlines
+     - deep TEAL for the main colour (buttons, selected chips, menu)
+     - URGENT RED only for emergencies (sightings, "Urgent" badges, 112)
+     - GREEN for "found"
+     - fonts: Space Grotesk (headings), Instrument Sans (text), Space Mono (times, numbers)
+   The class names (bk-panel, bk-sheet, bk-btn...) are the same as before, so
+   every screen picks up the new look without changing its code.
+
+   This line switches on Tailwind CSS (short class names like "p-4" in the code). */
 @import "tailwindcss";
 
-/* Lumen brand colours, taken from the logo.
-   "brand" = the logo's blue (main buttons, links, highlights)
-   "flame" = the logo's orange (urgent actions like "Report a sighting")
-   Use them like any Tailwind colour: bg-brand-700, text-flame-600, ... */
+/* ---- Colour + font tokens (also usable as Tailwind classes: bg-primary, text-urgent...) ---- */
 @theme {
-  --color-brand-50: #2a1416;
-  --color-brand-100: #3a181b;
-  --color-brand-500: #ff4b50;
-  --color-brand-600: #e5161d;
-  --color-brand-700: #ff3b40;
-  --color-brand-800: #ff6a6e;
-  --color-flame-50: #2a1416;
-  --color-flame-100: #3a181b;
-  --color-flame-500: #ff4b50;
-  --color-flame-600: #e5161d;
-  --color-flame-700: #ff3b40;
-  --color-flame-800: #ff6a6e;
+  /* Lookout palette */
+  --color-primary: #00494f;            /* deep teal: main buttons, selected things */
+  --color-on-primary: #ffffff;
+  --color-primary-container: #0f626a;  /* teal cards (hero panels) */
+  --color-on-primary-container: #96dbe4;
+  --color-secondary-container: #cce7eb;/* soft teal chips and icon circles */
+  --color-on-secondary-container: #2f4a4d;
+  --color-urgent: #be0037;             /* emergencies only */
+  --color-urgent-container: #ffedec;
+  --color-on-urgent-container: #68001a;
+  --color-found: #166534;
+  --color-found-container: #dcfce7;
+  --color-surface: #f8fafa;            /* the page */
+  --color-surface-lowest: #ffffff;     /* cards */
+  --color-surface-low: #f2f4f4;
+  --color-surface-container: #eceeee;
+  --color-surface-high: #e6e8e9;
+  --color-on-surface: #191c1d;         /* main text */
+  --color-on-surface-variant: #3f484a; /* secondary text */
+  --color-outline: #6f797a;
+  --color-outline-variant: #bec8ca;    /* thin borders */
 
-  /* Premium extras */
-  --color-ink: #f6f2f3;      /* soft black: text, dark pills */
-  --color-olive: #1c1a1b;    /* black glass panels (name kept so old code still works) */
-  --color-olive-deep: #141213;
-  --color-lime-glow: #ff9a9a;
-  --color-muted: #a39b9e;    /* soft grey-violet for secondary text */
-  --color-violet-glow: #7c5cff;
-  --color-peach: #ffc7a3;
-  --color-teal-glow: #2bd4c4;
-  --color-paper: #0b0a0b;    /* soft blush page behind the red panels */
-  --color-tangerine: #ff5a5f;/* light coral: accent numbers and rings on the red panels */
-  --color-sky-ink: #ffffff;  /* near-white: headlines on black panels */
+  /* Names used by older code, pointed at the new palette */
+  --color-brand-50: #e6f3f4;  --color-brand-100: #cce7eb; --color-brand-500: #0f626a;
+  --color-brand-600: #00494f; --color-brand-700: #00494f; --color-brand-800: #003a3f;
+  --color-flame-50: #ffedec;  --color-flame-100: #ffdad9; --color-flame-500: #d4174a;
+  --color-flame-600: #be0037; --color-flame-700: #a3002f; --color-flame-800: #68001a;
+  --color-ink: #191c1d;
+  --color-muted: #5b6567;      /* soft grey text (a little darker than Stitch's, for sunlight) */
+  --color-paper: #f8fafa;
+  --color-olive: #0f626a;
+  --color-tangerine: #ffb3b6;  /* accent numbers on teal panels */
+  --color-sky-ink: #ffffff;    /* headlines on teal panels */
 
-  /* DARK MODE: remap Tailwind's light greys/tints so every screen works on black */
-  --color-slate-100: #262324; --color-slate-200: #2f2b2d; --color-slate-300: #3d393b;
-  --color-slate-400: #8a8386; --color-slate-700: #d9d3d5;
-  --color-red-50: #2a1214; --color-red-600: #f0383e; --color-red-700: #ff6b6f;
-  --color-green-50: #12241a; --color-green-100: #163020; --color-green-700: #1f9d55; --color-green-800: #5ee08f;
-  --color-amber-50: #2a2110; --color-amber-100: #33280f; --color-amber-700: #fbbf24; --color-amber-800: #fcd34d;
-  --color-blue-100: #172238; --color-blue-600: #6aa8ff; --color-blue-900: #c7dcff;
+  --font-display: "Space Grotesk Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Telugu", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Fonts: Figtree first, then the phone's own fonts (incl. Hindi) */
-  /* "mono" now uses the same clean font as everything else (matches the reference) */
-  --font-mono: "Figtree Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-  --font-sans: "Figtree Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans", sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
 }
 
-/* A few page-wide basics */
-html,
-body {
-  /* Stops the page wobbling sideways on phones */
-  overflow-x: hidden;
+:root {
+  color-scheme: light;
+  --r-card: 16px;      /* cards */
+  --pad-card: 16px;
+  --r-inner: 10px;     /* things inside cards (photos, inputs) */
+  --shadow-sm: 0 1px 2px rgb(16 20 20 / 0.06);
+  --shadow-md: 0 2px 6px rgb(16 20 20 / 0.08), 0 8px 24px -8px rgb(16 20 20 / 0.12);
+  --border: 1px solid var(--color-outline-variant);
+
+  /* motion tokens (from the design: 120 ms state changes, 240 ms enter, 160 ms exit) */
+  --t-fast: 120ms;
+  --t-base: 240ms;
+  --t-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
+/* ---- Page basics ---- */
+html, body { overflow-x: hidden; }
 body {
-  /* Outfit (stored in the app, see main.jsx), with the phone's fonts as backup */
   font-family: var(--font-sans);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  letter-spacing: -0.005em;
-  font-feature-settings: "tnum"; /* numbers that line up neatly */
-  /* Stops the brief blue flash when you tap something on Android */
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+.font-mono, .bk-num, .tabular-nums { font-variant-numeric: tabular-nums; }
 
-/* ===================================================================
-   "LIQUID GLASS" LOOK
-   Reusable pieces, used like Tailwind classes: className="lq-card".
-   Only plain CSS (gradients + shadows), so it stays fast on cheap
-   phones. The heavier blur effect is only used on the top bar and
-   bottom menu (.lq-glass).
-   =================================================================== */
+/* =====================================================================
+   SURFACES
+   ===================================================================== */
 @layer components {
-  /* Soft orange + blue glows behind every page (sits fixed behind content) */
-  .lq-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 0; /* page content sits above it (see Layout: main is z-[1]) */
-    pointer-events: none;
-    /* soft blush, a little deeper at the top (like the reference) */
-    background: linear-gradient(180deg, #f2d3d1 0%, var(--color-paper) 14%, var(--color-paper) 100%);
+  /* behind every page: plain light surface */
+  .lq-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--color-surface); }
+
+  /* white card with a thin outline (forms, lists) */
+  .bk-sheet, .lq-card {
+    background: var(--color-surface-lowest);
+    border: var(--border);
+    border-radius: var(--r-card);
+    padding: var(--pad-card);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-on-surface);
   }
 
-  /* Frosted glass: top bar, bottom menu */
-  .lq-glass {
-    background: rgb(255 255 255 / 0.72);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    backdrop-filter: blur(18px) saturate(1.6);
-    border: 1px solid rgb(255 255 255 / 0.8);
-    box-shadow: 0 8px 32px rgb(15 23 42 / 0.08);
-  }
-
-  /* Big soft white card with very round corners */
-  .lq-card {
-    border-radius: 2rem;
-    border: 1px solid transparent;
-    /* white inside, a thin peach -> lavender gradient edge outside */
-    background:
-      linear-gradient(160deg, #ffffff 0%, #fcfbff 100%) padding-box,
-      linear-gradient(135deg, rgb(255 199 163 / 0.9), rgb(255 255 255 / 0.6) 45%, rgb(124 92 255 / 0.35)) border-box;
-    box-shadow: 0 1px 0 rgb(255 255 255) inset, 0 14px 34px -14px rgb(60 40 120 / 0.22);
-  }
-
-  /* Colourful "liquid" cards (like the green bank card in the reference) */
-  .lq-liquid-flame,
-  .lq-liquid-brand {
-    position: relative;
-    overflow: hidden;
-    border-radius: 2rem;
-    color: #fff;
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 18px 40px -16px rgb(15 23 42 / 0.45);
-  }
-  /* Sunset: deep coral -> logo orange -> peach, with a pink glow */
-  .lq-liquid-flame {
-    background:
-      radial-gradient(70% 60% at 90% 105%, #ffd08a 0%, transparent 60%),
-      radial-gradient(60% 60% at 100% 0%, rgb(233 54 112 / 0.55) 0%, transparent 65%),
-      radial-gradient(80% 80% at 0% 0%, #9f2a1c 0%, transparent 65%),
-      linear-gradient(150deg, #c63b2a 0%, #f0643a 50%, #ff9b62 100%);
-  }
-  /* Ocean: deep navy -> logo blue -> violet, with a teal shimmer */
-  .lq-liquid-brand {
-    background:
-      radial-gradient(70% 60% at 90% 105%, rgb(43 212 196 / 0.6) 0%, transparent 60%),
-      radial-gradient(60% 60% at 100% 0%, rgb(124 92 255 / 0.75) 0%, transparent 65%),
-      radial-gradient(80% 80% at 0% 0%, #0e2266 0%, transparent 65%),
-      linear-gradient(150deg, #17348f 0%, #2e6fe0 55%, #6d7bff 100%);
-  }
-  /* A glossy light sheen across the top of liquid cards */
-  .lq-liquid-flame::before,
-  .lq-liquid-brand::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 55% 0;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.22), transparent);
-    pointer-events: none;
-  }
-
-  /* Rows of small dots (the decoration in the reference cards) */
-  .lq-dots {
-    background-image: radial-gradient(currentColor 1.4px, transparent 1.6px);
-    background-size: 10px 10px;
-  }
-
-  /* Round icon button (the circles with arrows in the reference) */
-  .lq-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 9999px;
-    border: 1px solid rgb(15 23 42 / 0.08);
-    background: rgb(255 255 255 / 0.7);
-    flex-shrink: 0;
-  }
-
-  /* Pill buttons: "All / Last 24 h / Children". Selected one is black. */
-  .lq-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    padding: 0.75rem 1.4rem;
-    border-radius: 9999px;
-    font-size: 0.95rem;
-    border: 1px solid rgb(15 23 42 / 0.09);
-    background: rgb(255 255 255 / 0.65);
-    color: #0f172a;
-  }
-  .lq-pill[aria-pressed="true"] {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    box-shadow: 0 8px 20px -10px rgb(19 18 29 / 0.6);
-    color: #fff;
-  }
-
-  /* Sideways-scrolling row of cards that snap into place */
-  .lq-rail {
-    display: flex;
-    gap: 0.9rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    /* let cards run to the screen edge */
-    margin-inline: -1rem;
-    /* extra room top/bottom so the cards' soft shadows aren't cut off;
-       the negative margins take that room back so spacing looks the same */
-    padding: 1rem 1rem 2.75rem;
-    margin-block: -0.75rem -2rem;
-  }
-  .lq-rail::-webkit-scrollbar { display: none; }
-  .lq-rail > * { scroll-snap-align: start; flex-shrink: 0; }
-}
-
-
-/* ===================================================================
-   "PANEL" LOOK (dark rounded panels joined by side notches)
-   =================================================================== */
-@layer components {
-  /* A dark rounded panel */
-  /* Olive "liquid glass": olive base, a lime glow on the right, a deeper
-     shade on the left, and a soft light sheen across the top. */
-  .bk-panel,
-  .bk-liquid {
+  /* teal hero card (important panels). White text on teal. */
+  .bk-panel {
     position: relative;
     isolation: isolate;
+    background: var(--color-primary-container);
     color: #fff;
-    /* BLACK + RED LIQUID GLASS: black glass with a deep red glow in the
-       top-left corner and a glossy sheen (::before below). */
-    background:
-      radial-gradient(260px 200px at 0% 0%, rgb(214 24 36 / 0.95), rgb(150 14 26 / 0.45) 45%, transparent 100%),
-      linear-gradient(160deg, #221517 0%, #141113 55%, #0c0b0c 100%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 16px 34px -18px rgb(10 5 6 / 0.65);
+    border-radius: var(--r-card);
+    padding: 18px;
+    box-shadow: var(--shadow-md);
   }
-  .bk-panel { border-radius: 1.75rem; padding: 1.25rem 1.4rem; }
-  .bk-panel::before,
-  .bk-liquid::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 50% 0;
-    z-index: -1;              /* behind the text, above the olive */
-    border-radius: inherit;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent);
-    pointer-events: none;
-  }
-  /* lower panels of a joined stack: plain black (no red glow), so the joins stay seamless */
-  .bk-stack > .bk-panel:not(:first-child) { background: linear-gradient(180deg, #121012 0%, #0c0b0c 100%); }
-  /* only the top panel of a joined stack gets the sheen, so the joins stay seamless */
-  .bk-stack > .bk-panel:not(:first-child)::before { display: none; }
-  /* ...and no light top edge or shadow on the lower panels (no visible seam) */
-  .bk-stack > .bk-panel:not(:first-child) { box-shadow: 0 16px 34px -18px rgb(10 5 6 / 0.65); }
-  .bk-stack > .bk-panel:not(:last-child) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18); }
-  .bk-stack > .bk-panel:not(:first-child):not(:last-child) { box-shadow: none; }
+  .bk-panel .text-muted { color: rgb(255 255 255 / 0.72); }
 
-  /* A column of panels that look joined together. Put .bk-notch between them:
-       <div class="bk-stack"> <div class="bk-panel"/> <div class="bk-notch"/> <div class="bk-panel"/> </div>
-     Panels lose their rounded corners where they join. */
-  .bk-stack > .bk-panel { border-radius: 0; }
-  .bk-stack > .bk-panel:first-child { border-top-left-radius: 1.75rem; border-top-right-radius: 1.75rem; }
-  .bk-stack > .bk-panel:last-child { border-bottom-left-radius: 1.75rem; border-bottom-right-radius: 1.75rem; }
-
-  /* The join: a dark strip with a pill-shaped bite taken out of each side */
-  .bk-notch {
-    position: relative;
-    height: 14px;
-    background: var(--color-olive);
-  }
-  .bk-notch::before,
-  .bk-notch::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 46px;
-    height: 14px;
-    border-radius: 9999px;
-    background: var(--color-paper);
-  }
-  .bk-notch::before { left: -23px; }
-  .bk-notch::after { right: -23px; }
-
-  /* Light outlined row ("Rhythm match  >" in the reference) */
-  .bk-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 1rem 1.25rem;
-    border-radius: 1.4rem;
-    border: 1.5px solid rgb(22 18 20 / 0.16);
-    background: #fffafa;
-    color: var(--color-ink);
-  }
-
-  /* Small label: "71 LEVEL" chip */
-  .bk-chip {
-    font-family: var(--font-mono);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.3rem 0.6rem;
-    border-radius: 0.55rem;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .bk-chip-blue { background: var(--color-sky-ink); color: var(--color-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6); }
-
-  /* Small uppercase buttons ("START GAME" / "VIEW LEADERS") */
-  .bk-btn {
-    font-family: var(--font-mono);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    padding: 0.95rem 1rem;
-    border-radius: 9999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .bk-btn:disabled { opacity: 0.6; }
-
-  .bk-btn-ghost { border: 1.5px solid rgb(255 255 255 / 0.55); color: #fff; }       /* on dark */
-  .bk-btn-ink {                                                                    /* on light: black liquid */
-    color: #fff;
-    background: radial-gradient(80% 90% at 30% 0%, rgb(255 255 255 / 0.16), transparent 60%),
-                linear-gradient(180deg, #2a2427 0%, #171315 55%, #0b0a0b 100%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 18px -10px rgb(10 5 6 / 0.8);
-  }
-  .bk-btn-line { border: 1.5px solid var(--color-ink); color: var(--color-ink); }   /* on light */
-
-  /* LIQUID RUBY (class names still say "orange"): a glossy red gradient with a glossy top highlight
-     and a little depth at the bottom. Used for orange chips, main buttons and
-     the selected menu item. */
-  .bk-chip:not(.bk-chip-blue),
-  .bk-btn-orange,
-  .bk-liquid-orange {
-    color: #fff;
-    background:
-      radial-gradient(80% 90% at 30% 0%, rgb(255 200 200 / 0.6), transparent 60%),
-      linear-gradient(180deg, #f2646c 0%, #dc3441 55%, #b41f2e 100%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.5),
-      inset 0 -3px 8px rgb(100 8 20 / 0.25),
-      0 8px 18px -10px rgb(180 31 46 / 0.75);
-    text-shadow: 0 1px 1px rgb(100 8 20 / 0.3);
-  }
-
-  /* Light outlined card for forms and lists on the other screens */
-  .bk-sheet {
-    background: #fffafa;
-    border: 1.5px solid rgb(22 18 20 / 0.13);
-    border-radius: 1.75rem;
-    padding: 1.25rem;
-  }
-  /* Page title: an olive glass panel with a big light-blue heading */
+  /* page titles: big Space Grotesk heading on the page (no box) */
   .bk-title {
-    border-radius: 1.75rem;
-    padding: 1.35rem 1.4rem 1.45rem;
-    font-size: 1.8rem;
-    line-height: 1.1;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    font-weight: 400;
-    color: var(--color-sky-ink);
+    color: var(--color-on-surface);
+    padding: 4px 2px 0;
   }
-  .bk-title .text-muted { color: rgb(255 255 255 / 0.6); }
+  .bk-title .text-muted { color: var(--color-on-surface-variant); }
+  /* bk-liquid alone (without bk-title) = a teal card */
+  .bk-liquid:not(.bk-title) { background: var(--color-primary-container); color: #fff; border-radius: var(--r-card); }
 
-  /* Text boxes */
-  .bk-input {
-    width: 100%;
-    background: #fff;
-    border: 1.5px solid rgb(22 18 20 / 0.16);
-    border-radius: 1rem;
-    padding: 0.8rem 1rem;
-    font-size: 1rem;
-    color: var(--color-ink);
+  /* list rows ("Who is this?  >") */
+  .bk-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px 10px 10px;
+    border-radius: var(--r-card);
+    background: var(--color-surface-lowest);
+    border: var(--border);
+    color: var(--color-on-surface);
+    box-shadow: var(--shadow-sm);
   }
-  .bk-input:focus { outline: none; border-color: var(--color-olive); box-shadow: 0 0 0 3px rgb(168 34 45 / 0.15); }
 
-  /* Tiny grey label above a value ("Best score") */
-  .bk-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.01em; color: rgb(255 255 255 / 0.62); }
-
-  /* Big numbers ("2,435", "319 ms") in thin mono */
-  .bk-num { font-family: var(--font-mono); font-weight: 300; letter-spacing: -0.04em; }
-}
-
-
-/* ===================================================================
-   BLACK + RED "ECG" LOOK (from the user's reference picture)
-   Black page with a big red glow in the top-left corner, charcoal
-   rounded cards with small gaps, white text, flat bright-red pill
-   buttons. These rules come last, so they win over the older looks above.
-   =================================================================== */
-:root { color-scheme: dark; } /* dark date pickers, dropdowns and scrollbars */
-
-@layer components {
-  .lq-backdrop {
-    background:
-      radial-gradient(95% 55% at 0% 0%, #9b1a10 0%, #4f0c07 32%, transparent 64%),
-      #0b0a0b;
-  }
-  .lq-glass { background: rgb(20 18 19 / 0.78); border-color: rgb(255 255 255 / 0.06); }
-  .lq-card { background: #1c1a1b; border-color: rgb(255 255 255 / 0.06); box-shadow: none; }
-
-  /* Charcoal cards */
-  .bk-panel,
-  .bk-liquid,
-  .bk-stack > .bk-panel:not(:first-child) {
-    color: #fff;
-    background: linear-gradient(180deg, #242123 0%, #19171a 100%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 30px -14px rgb(0 0 0 / 0.7);
-  }
-  .bk-panel::before, .bk-liquid::before { background: linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent); }
-
-  /* Joined stacks become separate cards with a small gap */
-  .bk-stack { display: flex; flex-direction: column; gap: 10px; }
-  .bk-stack > .bk-panel,
-  .bk-stack > .bk-panel:first-child,
-  .bk-stack > .bk-panel:last-child { border-radius: 1.75rem; }
-  .bk-stack > .bk-panel:not(:first-child):not(:last-child) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06); }
+  /* stacks of cards (Home): just a column with a small gap */
+  .bk-stack { display: flex; flex-direction: column; gap: 8px; }
   .bk-notch { display: none; }
 
-  .bk-row, .bk-sheet { background: #1c1a1b; border: 1px solid rgb(255 255 255 / 0.07); color: var(--color-ink); }
+  /* frosted top bar (not used now, kept for old code) */
+  .lq-glass { background: rgb(255 255 255 / 0.9); border-bottom: var(--border); }
 
-  .bk-input { background: #141213; border: 1px solid rgb(255 255 255 / 0.1); color: var(--color-ink); }
-  .bk-input::placeholder { color: var(--color-muted); }
-  .bk-input:focus { border-color: #e5161d; box-shadow: 0 0 0 3px rgb(229 22 29 / 0.25); }
-
-  /* Buttons: plain sans text, flat red pills */
-  .bk-btn { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.95rem; }
-  .bk-chip:not(.bk-chip-blue),
-  .bk-btn-orange,
-  .bk-liquid-orange {
-    color: #fff;
-    background: linear-gradient(180deg, #ea1f27 0%, #cf0f17 100%);
-    box-shadow: 0 8px 20px -10px rgb(220 20 27 / 0.75);
-    text-shadow: none;
+  /* =====================================================================
+     BUTTONS
+     ===================================================================== */
+  .bk-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    border: 1px solid transparent;
   }
-  .bk-btn-ink { background: linear-gradient(180deg, #ea1f27 0%, #cf0f17 100%); box-shadow: 0 8px 20px -10px rgb(220 20 27 / 0.75); } /* main buttons: red */
-  .bk-btn-line { border: 1.5px solid rgb(255 255 255 / 0.35); color: #fff; }
-  .bk-chip { font-family: var(--font-sans); letter-spacing: 0.02em; }
-  .bk-chip-blue { background: #fff; color: #161214; } /* white round chip, like the heart button */
-
-  .bk-label { font-family: var(--font-sans); color: rgb(255 255 255 / 0.55); }
-  .bk-num { font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; }
-  .bk-title { color: #fff; }
-
-  .lq-pill { background: #1c1a1b; border-color: rgb(255 255 255 / 0.08); color: var(--color-ink); }
-  .lq-pill[aria-pressed="true"] { background: #e0141b; border-color: #e0141b; }
-
-  /* Map pop-ups */
-  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #1c1a1b; color: var(--color-ink); }
-}
-
-/* ===================================================================
-   BLACK LIQUID CRYSTAL
-   The black cards become see-through dark glass: the red glows behind
-   the page shine through, a thin light rim catches the edge, and a
-   glossy sheen runs across the top. The blur is light, so it stays
-   smooth on cheap phones.
-   =================================================================== */
-@layer components {
-  /* Red glows behind the glass (top-left big, middle-right and bottom-left soft) */
-  .lq-backdrop {
-    background:
-      radial-gradient(95% 50% at 0% 0%, #a3180f 0%, #520c08 34%, transparent 66%),
-      radial-gradient(60% 35% at 100% 55%, rgb(170 20 24 / 0.45) 0%, transparent 70%),
-      radial-gradient(70% 35% at 0% 100%, rgb(150 16 20 / 0.4) 0%, transparent 70%),
-      #0a0909;
+  .bk-btn:disabled { opacity: 0.55; }
+  /* main action: teal */
+  .bk-btn-orange, .bk-btn-ink, .bk-liquid-orange { background: var(--color-primary); color: var(--color-on-primary); }
+  .bk-btn-orange:hover, .bk-btn-ink:hover { background: #0a5a61; }
+  /* emergency action: urgent red ("I saw them", "Sighting") */
+  .bk-btn-urgent { background: var(--color-urgent); color: #fff; }
+  .bk-btn-urgent:hover { background: #a3002f; }
+  /* secondary: white with outline */
+  .bk-btn-ghost, .bk-btn-line {
+    background: var(--color-surface-lowest);
+    border: var(--border);
+    color: var(--color-on-surface);
   }
+  .bk-btn-ghost:hover, .bk-btn-line:hover { background: var(--color-surface-low); }
+  /* on a teal panel, secondary buttons are see-through white */
+  .bk-panel :is(.bk-btn-ghost, .bk-btn-line) { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.45); color: #fff; }
+  .bk-panel :is(.bk-btn-orange, .bk-btn-ink) { background: #fff; color: var(--color-primary); }
 
-  .bk-panel,
-  .bk-liquid,
-  .bk-stack > .bk-panel:not(:first-child),
-  .bk-row,
-  .bk-sheet {
-    color: #fff;
-    border: 1px solid rgb(255 255 255 / 0.1);
-    background:
-      linear-gradient(155deg, rgb(255 255 255 / 0.11) 0%, rgb(255 255 255 / 0.03) 38%, rgb(0 0 0 / 0.18) 100%),
-      rgb(24 21 23 / 0.55);
-    -webkit-backdrop-filter: blur(16px) saturate(1.5);
-    backdrop-filter: blur(16px) saturate(1.5);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),     /* bright top rim */
-      inset 0 -1px 0 rgb(255 255 255 / 0.04),
-      inset 0 0 24px rgb(255 255 255 / 0.03),    /* faint inner glow */
-      0 14px 34px -16px rgb(0 0 0 / 0.75);
+  /* =====================================================================
+     CHIPS + BADGES
+     ===================================================================== */
+  /* small status label, urgent red by default ("Missing", "Lost pet") */
+  .bk-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px; line-height: 1.35rem;
+    white-space: nowrap;
+    background: var(--color-urgent); color: #fff;
   }
-  /* Glossy curved sheen across the top of each glass card */
-  .bk-panel::before,
-  .bk-liquid::before {
-    inset: 0 0 45% 0;
-    background: radial-gradient(120% 90% at 30% -20%, rgb(255 255 255 / 0.16), transparent 60%);
-  }
-  .bk-stack > .bk-panel:not(:first-child)::before { display: block; }
-  .bk-input { background: rgb(0 0 0 / 0.35); }
+  .bk-chip-blue { background: var(--color-secondary-container); color: var(--color-on-secondary-container); }
+  .bk-panel .bk-chip-blue { background: #fff; color: var(--color-primary); }
 
-  /* Red buttons and chips: glossy liquid red */
-  .bk-chip:not(.bk-chip-blue),
-  .bk-btn-orange,
-  .bk-btn-ink,
-  .bk-liquid-orange {
-    background:
-      radial-gradient(90% 70% at 30% 0%, rgb(255 255 255 / 0.35), transparent 60%),
-      linear-gradient(180deg, #f0262e 0%, #d01019 55%, #a90a12 100%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.45),
-      inset 0 -3px 8px rgb(80 0 6 / 0.35),
-      0 8px 22px -10px rgb(225 20 28 / 0.8);
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 8px;
+    border-radius: 9999px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2px; line-height: 1.25rem;
+    white-space: nowrap;
+    background: var(--color-surface-low); color: var(--color-on-surface-variant);
+    border: var(--border);
   }
-  .bk-btn-line { background: rgb(255 255 255 / 0.04); }
-}
-
-/* ===================================================================
-   FROSTED GLASS (red / black / white), from the user's latest reference:
-   see-through glass cards with soft white edges, round glass icon
-   buttons, a white search pill, a bottom menu of round buttons where the
-   open page is a white pill, and a street-map pattern behind everything.
-   These rules come last, so they win over the older looks above.
-   =================================================================== */
-@layer components {
-  /* Page: deep red into charcoal, with the street-map pattern on top */
-  .lq-backdrop {
-    background:
-      radial-gradient(90% 55% at 0% 0%, #8e1014 0%, transparent 65%),
-      radial-gradient(70% 45% at 100% 100%, rgb(150 14 20 / 0.55) 0%, transparent 70%),
-      linear-gradient(165deg, #3a0b0e 0%, #1d1416 45%, #2b2729 100%);
-  }
-  .lq-backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><g fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'><path d='M0 0V400'/><path d='M40 0V400'/><path d='M80 0V400'/><path d='M120 0V400'/><path d='M160 0V400'/><path d='M200 0V400'/><path d='M240 0V400'/><path d='M280 0V400'/><path d='M320 0V400'/><path d='M360 0V400'/><path d='M0 0H400'/><path d='M0 40H400'/><path d='M0 80H400'/><path d='M0 120H400'/><path d='M0 160H400'/><path d='M0 200H400'/><path d='M0 240H400'/><path d='M0 280H400'/><path d='M0 320H400'/><path d='M0 360H400'/></g><path d='M0 235 C120 205 280 265 400 235' fill='none' stroke='%23ff3b40' stroke-opacity='0.13' stroke-width='10' stroke-linecap='round'/><g fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='3' stroke-linecap='round'><path d='M0 90 C110 55 290 125 400 90'/><path d='M0 300 C120 330 280 270 400 300'/><path d='M70 0 C40 120 100 280 70 400'/><path d='M290 0 C320 110 260 290 290 400'/><path d='M70 200 C150 190 210 230 290 200'/></g><circle cx='180' cy='205' r='13' fill='none' stroke='%23ffffff' stroke-opacity='0.1' stroke-width='3'/><g fill='%23ff3b40' fill-opacity='0.45'><circle cx='290' cy='112' r='3.5'/><circle cx='72' cy='300' r='3'/></g></svg>") 0 0 / 400px 400px repeat;
-    opacity: 1;
-    mix-blend-mode: normal;
-    -webkit-mask-image: none;
-    mask-image: none;
+  .badge-white { background: var(--color-secondary-container); color: var(--color-on-secondary-container); border-color: transparent; }
+  .badge-red { background: var(--color-urgent); color: #fff; border-color: transparent; }
+  .badge-live { background: var(--color-found-container); color: var(--color-found); border-color: transparent; }
+  .bk-panel .badge { background: rgb(255 255 255 / 0.14); color: #fff; border-color: rgb(255 255 255 / 0.3); }
+  .bk-panel .badge-white { background: #fff; color: var(--color-primary); }
+  .bk-panel .badge-red { background: var(--color-urgent); border-color: transparent; }
+  .bk-panel .badge-live { background: rgb(255 255 255 / 0.14); color: #fff; }
+  .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #22c55e; animation: live-pulse 1.6s ease-out infinite; }
+  @keyframes live-pulse {
+    0% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6); }
+    70% { box-shadow: 0 0 0 6px rgb(34 197 94 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); }
   }
 
-  /* Frosted glass cards with a soft white edge */
-  .bk-panel,
-  .bk-liquid,
-  .bk-stack > .bk-panel:not(:first-child),
-  .bk-row,
-  .bk-sheet {
-    color: #fff;
-    border: 1.5px solid rgb(255 255 255 / 0.28);
-    background: linear-gradient(160deg, rgb(255 255 255 / 0.2) 0%, rgb(255 255 255 / 0.07) 45%, rgb(255 255 255 / 0.04) 100%);
-    -webkit-backdrop-filter: blur(18px) saturate(1.3);
-    backdrop-filter: blur(18px) saturate(1.3);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 12px 30px -14px rgb(0 0 0 / 0.55);
+  /* filter chips: white with outline; the chosen one is solid teal */
+  .lq-pill, .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 14px; min-height: 36px;
+    border-radius: 9999px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px; white-space: nowrap;
+    background: var(--color-surface-lowest); color: var(--color-on-surface);
+    border: var(--border);
   }
-  .bk-panel, .bk-stack > .bk-panel { border-radius: 1.9rem; }
-  .bk-row { border-radius: 9999px; padding: 0.55rem 1rem 0.55rem 0.55rem; }
-  .bk-panel::before, .bk-liquid::before { background: linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent); }
+  .lq-pill[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 
-  /* Round glass icon (left of a row) and a white one (search) */
+  /* small pill button (language, "More") */
+  .glass-pill {
+    border-radius: 9999px;
+    background: var(--color-surface-lowest); color: var(--color-on-surface);
+    border: var(--border);
+  }
+  .bk-panel .glass-pill { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.35); color: #fff; }
+
+  /* round icon holder (left of a row) */
   .icon-circle {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 2.5rem; height: 2.5rem; border-radius: 9999px; flex-shrink: 0;
-    border: 1.5px solid rgb(255 255 255 / 0.35);
-    background: rgb(255 255 255 / 0.12);
-    color: #fff;
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: var(--color-secondary-container); color: var(--color-primary);
   }
-  .icon-circle-white { background: #fff; color: #161214; border-color: #fff; }
+  .icon-circle-white { background: transparent; color: var(--color-on-surface-variant); width: 32px; height: 32px; }
+  .bk-panel .icon-circle { background: rgb(255 255 255 / 0.14); color: #fff; }
 
-  /* White-edged search pill */
+  /* =====================================================================
+     FORMS
+     ===================================================================== */
+  .bk-input {
+    width: 100%;
+    background: var(--color-surface-lowest);
+    border: var(--border);
+    border-radius: var(--r-inner);
+    padding: 11px 14px;
+    font-size: 1rem;
+    color: var(--color-on-surface);
+    transition: border-color var(--t-fast) ease-out, box-shadow var(--t-fast) ease-out;
+  }
+  .bk-input::placeholder { color: #7a8486; }
+  .bk-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(0 73 79 / 0.15); }
+  .bk-panel .bk-input { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.35); color: #fff; }
+
   .search-pill {
-    display: flex; align-items: center; gap: 0.75rem;
-    padding: 0.4rem 1rem 0.4rem 0.4rem;
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 14px 4px 8px; min-height: 48px;
     border-radius: 9999px;
-    border: 1.5px solid rgb(255 255 255 / 0.3);
-    background: rgb(255 255 255 / 0.16);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    background: var(--color-surface-lowest);
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
   }
+  .search-pill:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(0 73 79 / 0.12); }
 
-  /* Small glass pill (language button) */
-  .glass-pill {
-    border-radius: 9999px; color: #fff;
-    border: 1.5px solid rgb(255 255 255 / 0.35);
-    background: rgb(255 255 255 / 0.14);
+  /* small grey label above a value, and numbers in Space Mono */
+  .bk-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px; color: var(--color-on-surface-variant); }
+  .bk-panel .bk-label { color: rgb(255 255 255 / 0.75); }
+  .bk-num { font-family: var(--font-mono); font-weight: 700; letter-spacing: -0.02em; }
+  .meta { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1rem; color: var(--color-on-surface-variant); }
+
+  .lang-select, .lang-select option { background: #fff; color: var(--color-on-surface); }
+
+  /* =====================================================================
+     TOP BAR + BOTTOM MENU (Layout.jsx)
+     ===================================================================== */
+  .top-bar { background: var(--color-surface); border-bottom: var(--border); }
+  .logo-tile {
+    width: 32px; height: 32px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--color-primary); color: #fff;
   }
-
-  /* Filter chips: glass; the chosen one is a white pill with black text */
-  .lq-pill { background: rgb(255 255 255 / 0.1); border: 1.5px solid rgb(255 255 255 / 0.3); color: #fff; }
-  .lq-pill[aria-pressed="true"] { background: #fff; border-color: #fff; color: #161214; box-shadow: none; }
-
-  /* Secondary buttons: glass outline. Main buttons stay glossy red. */
-  .bk-btn-ghost, .bk-btn-line { background: rgb(255 255 255 / 0.1); border: 1.5px solid rgb(255 255 255 / 0.45); color: #fff; }
-  .bk-chip-blue { background: #fff; color: #161214; }
-  .bk-input { background: rgb(255 255 255 / 0.1); border: 1.5px solid rgb(255 255 255 / 0.25); color: #fff; border-radius: 1.1rem; }
-
-  /* Bottom menu */
   .nav-bar {
-    background: rgb(12 10 11 / 0.82);
-    border: 1.5px solid rgb(255 255 255 / 0.18);
-    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.7);
+    background: var(--color-surface-lowest);
+    border-top: var(--border);
   }
-  .nav-circle { border: 1.5px solid rgb(255 255 255 / 0.3); background: rgb(255 255 255 / 0.1); color: #fff; }
-  .nav-active { background: #fff; color: #161214; box-shadow: 0 6px 18px -8px rgb(255 255 255 / 0.5); }
-
-  /* Language list: dark background, white text, so every language is readable */
-  .lang-select, .lang-select option { background: #1c1a1b; color: #ffffff; }
-}
-
-
-/* ===================================================================
-   <svg xmlns='http://www.w3.org/2000/svg' width='600' height='1200' viewBox='0 0 600 1200'><circle cx='540' cy='140' r='110' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='2'/><circle cx='540' cy='140' r='70' fill='none' stroke='%23ff3b40' stroke-opacity='0.35' stroke-width='2' stroke-dasharray='6 10'/><circle cx='60' cy='520' r='54' fill='%23ffffff' fill-opacity='0.05' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.5'/><rect x='470' y='700' width='90' height='90' rx='24' transform='rotate(18 515 745)' fill='%23ff3b40' fill-opacity='0.12' stroke='%23ff3b40' stroke-opacity='0.35' stroke-width='1.5'/><circle cx='120' cy='960' r='130' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='2'/><g stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2' stroke-linecap='round'><path d='M300 60v16M292 68h16'/><path d='M80 300v12M74 306h12'/><path d='M560 460v12M554 466h12'/><path d='M330 1100v14M323 1107h14'/></g><g fill='%23ff3b40' fill-opacity='0.6'><circle cx='200' cy='180' r='4'/><circle cx='430' cy='600' r='3'/><circle cx='260' cy='860' r='4'/></g></svg> + BADGES
-   =================================================================== */
-@layer components {
-  /* Glass shapes floating behind the page (rings, a glass circle, a
-     rounded red square, plus marks and red dots) */
-  .lq-backdrop::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='1200' viewBox='0 0 600 1200'><circle cx='540' cy='140' r='110' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='2'/><circle cx='540' cy='140' r='70' fill='none' stroke='%23ff3b40' stroke-opacity='0.35' stroke-width='2' stroke-dasharray='6 10'/><circle cx='60' cy='520' r='54' fill='%23ffffff' fill-opacity='0.05' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.5'/><rect x='470' y='700' width='90' height='90' rx='24' transform='rotate(18 515 745)' fill='%23ff3b40' fill-opacity='0.12' stroke='%23ff3b40' stroke-opacity='0.35' stroke-width='1.5'/><circle cx='120' cy='960' r='130' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='2'/><g stroke='%23ffffff' stroke-opacity='0.3' stroke-width='2' stroke-linecap='round'><path d='M300 60v16M292 68h16'/><path d='M80 300v12M74 306h12'/><path d='M560 460v12M554 466h12'/><path d='M330 1100v14M323 1107h14'/></g><g fill='%23ff3b40' fill-opacity='0.6'><circle cx='200' cy='180' r='4'/><circle cx='430' cy='600' r='3'/><circle cx='260' cy='860' r='4'/></g></svg>") center top / 100% auto no-repeat;
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 6px 0 4px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px;
+    color: var(--color-on-surface-variant);
+    transition: color var(--t-fast) ease-out;
   }
+  .nav-item .nav-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 56px; height: 30px; border-radius: 9999px;
+    transition: background-color var(--t-base) var(--ease-out);
+  }
+  .nav-item:hover { color: var(--color-on-surface); }
+  .nav-item[aria-current="page"] { color: var(--color-primary); }
+  .nav-item[aria-current="page"] .nav-icon { background: var(--color-secondary-container); }
+  .nav-item[aria-current="page"] svg { animation: icon-swap-tab 0.3s var(--ease-out) both; }
+  .nav-item .nav-icon-urgent { background: var(--color-urgent); color: #fff; }
+  .nav-item[aria-current="page"] .nav-icon-urgent { background: var(--color-urgent); box-shadow: 0 0 0 3px var(--color-urgent-container); }
 
-  /* Ring shapes inside cards (decoration, behind the text) */
-  .shape-ring {
-    position: absolute;
-    z-index: -1;
-    border-radius: 9999px;
-    border: 1.5px solid rgb(255 255 255 / 0.18);
-    background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.08), transparent 60%);
-    pointer-events: none;
-  }
-  .shape-ring-red { border: 2px dashed rgb(255 59 64 / 0.5); background: none; }
-  .shape-dot {
-    position: absolute; z-index: -1; border-radius: 9999px;
-    background: #ff3b40; box-shadow: 0 0 12px rgb(255 59 64 / 0.8); pointer-events: none;
-  }
-
-  /* Badges: small glass pills */
-  .badge {
-    display: inline-flex; align-items: center; gap: 0.3rem;
-    padding: 0.18rem 0.55rem;
-    border-radius: 9999px;
-    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-    line-height: 1.3;
-    color: #fff;
-    border: 1px solid rgb(255 255 255 / 0.35);
-    background: rgb(255 255 255 / 0.12);
-    white-space: nowrap;
-  }
-  .badge-white { background: #fff; color: #161214; border-color: #fff; }
-  .badge-red {
-    background: linear-gradient(180deg, #f0262e 0%, #c50e16 100%);
-    border-color: rgb(255 255 255 / 0.25);
-    box-shadow: 0 4px 12px -6px rgb(225 20 28 / 0.9);
-  }
-  .badge-live { border-color: rgb(255 59 64 / 0.6); background: rgb(255 59 64 / 0.15); }
-
-  /* The pulsing red dot in the LIVE badge */
-  .live-dot {
-    width: 0.45rem; height: 0.45rem; border-radius: 9999px;
-    background: #ff3b40;
-    box-shadow: 0 0 0 0 rgb(255 59 64 / 0.7);
-    animation: live-pulse 1.6s ease-out infinite;
-  }
-  @keyframes live-pulse {
-    0%   { box-shadow: 0 0 0 0 rgb(255 59 64 / 0.7); }
-    70%  { box-shadow: 0 0 0 7px rgb(255 59 64 / 0); }
-    100% { box-shadow: 0 0 0 0 rgb(255 59 64 / 0); }
-  }
-  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
-}
-
-
-/* Emergency call tiles: big number, small label */
-@layer components {
+  /* =====================================================================
+     EMERGENCY TILES (Home, SOS)
+     ===================================================================== */
   .call-tile {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem;
-    padding: 0.7rem 0.9rem;
-    border-radius: 1.2rem;
-    border: 1.5px solid rgb(255 255 255 / 0.25);
-    background: rgb(255 255 255 / 0.08);
-    color: #fff;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--color-surface-lowest);
+    border: var(--border);
+    color: var(--color-on-surface);
   }
-  .call-tile:first-child {
-    border-color: rgb(255 255 255 / 0.25);
-    background: linear-gradient(180deg, #f0262e 0%, #c50e16 100%);
-    box-shadow: 0 8px 20px -10px rgb(225 20 28 / 0.9);
-  }
-  .call-num { font-size: 1.45rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
-  .call-label { font-size: 0.72rem; color: rgb(255 255 255 / 0.75); }
-  .call-tile:first-child .call-label { color: rgb(255 255 255 / 0.9); }
+  .call-tile:first-child, .call-tile-red { background: var(--color-urgent); border-color: var(--color-urgent); color: #fff; }
+  .call-num { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+  .call-label { font-size: 0.72rem; color: var(--color-on-surface-variant); }
+  .call-tile:first-child .call-label, .call-tile-red .call-label { color: rgb(255 255 255 / 0.9); }
+  .bk-panel .call-tile:not(:first-child):not(.call-tile-red) { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.3); color: #fff; }
+  .bk-panel .call-tile:not(:first-child):not(.call-tile-red) .call-label { color: rgb(255 255 255 / 0.75); }
+
+  /* decorative shapes from the old design: hidden in this calm design */
+  .shape-ring, .shape-dot { display: none; }
+
+  /* Map pop-ups */
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #fff; color: var(--color-on-surface); }
+  .leaflet-container { font-family: var(--font-sans); background: var(--color-surface-container); }
 }
 
-@layer components {
-  .call-tile-red {
-    background: linear-gradient(180deg, #f0262e 0%, #c50e16 100%);
-    box-shadow: 0 8px 20px -10px rgb(225 20 28 / 0.9);
-  }
-  .call-tile-red .call-label { color: rgb(255 255 255 / 0.9); }
+/* Old dark-theme text colours (text-white/60 etc.) on the new LIGHT cards:
+   turn them into normal grey text. On teal panels and coloured buttons they
+   stay white. (Plain CSS, so it wins over Tailwind's own classes.) */
+:is(.bk-sheet, .bk-row, .search-pill, main > div > div, main > div > section:not(.bk-panel)) :is([class*="text-white"]):not(:is(.bk-panel, .bk-panel *, .bk-btn-orange, .bk-btn-orange *, .bk-btn-ink, .bk-btn-ink *, .bk-btn-urgent, .bk-btn-urgent *, .bk-chip, .bk-chip *, .badge-red, .badge-red *, .call-tile:first-child *, [class*="bg-black"], [class*="bg-black"] *)) {
+  color: var(--color-on-surface-variant);
 }
+:is(.bk-sheet, .bk-row, .search-pill) :is([class*="placeholder:text-white"])::placeholder { color: #7a8486; }
+:is(.bk-sheet, .bk-row) :is([class*="bg-white/"]) { background-color: var(--color-surface-low); }
+:is(.bk-sheet, .bk-row) :is([class*="border-white"]) { border-color: var(--color-outline-variant); }
 
-
-/* ===================================================================
-   ACCESSIBILITY: bigger text and high contrast (lib/accessibility.js)
-   Every size in the app is based on the page text size, so making it
-   bigger grows the whole app evenly.
-   =================================================================== */
+/* =====================================================================
+   ACCESSIBILITY: bigger text + high contrast (lib/accessibility.js)
+   ===================================================================== */
 html.text-large { font-size: 112.5%; }
 html.text-xl { font-size: 125%; }
 
-/* High contrast: plain black, pure white text, strong white borders,
-   no see-through glass, glows or background pattern. */
-html.high-contrast .lq-backdrop { background: #000; }
-html.high-contrast .lq-backdrop::before,
-html.high-contrast .lq-backdrop::after { display: none; }
-html.high-contrast .bk-panel,
-html.high-contrast .bk-liquid,
-html.high-contrast .bk-row,
-html.high-contrast .bk-sheet,
-html.high-contrast .search-pill,
-html.high-contrast .nav-bar,
-html.high-contrast .bk-stack > .bk-panel:not(:first-child) {
-  background: #000 !important;
-  border: 2px solid #fff !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+/* High contrast: pure white page, pure black text, strong black borders */
+html.high-contrast body, html.high-contrast .lq-backdrop, html.high-contrast .top-bar { background: #fff; }
+html.high-contrast :is(.bk-sheet, .bk-row, .search-pill, .nav-bar, .call-tile, .bk-input, .bk-btn-ghost, .bk-btn-line, .glass-pill, .lq-pill, .chip) {
+  border: 2px solid #000 !important; box-shadow: none !important;
 }
-html.high-contrast .bk-panel::before, html.high-contrast .bk-liquid::before { display: none; }
-html.high-contrast body,
-html.high-contrast .text-muted,
-html.high-contrast [class*="text-white/"],
-html.high-contrast .bk-label,
-html.high-contrast .call-label { color: #fff !important; }
-html.high-contrast .bk-input { background: #000; border: 2px solid #fff; color: #fff; }
-html.high-contrast .bk-btn-ghost, html.high-contrast .bk-btn-line,
-html.high-contrast .nav-circle, html.high-contrast .glass-pill,
-html.high-contrast .lq-pill, html.high-contrast .icon-circle { background: #000 !important; border: 2px solid #fff !important; color: #fff !important; }
-html.high-contrast .bk-btn-orange, html.high-contrast .bk-btn-ink,
-html.high-contrast .bk-liquid-orange, html.high-contrast .bk-chip:not(.bk-chip-blue) {
-  background: #ff1a24 !important; color: #fff !important; box-shadow: none !important; text-shadow: none !important;
-}
-html.high-contrast .shape-ring, html.high-contrast .shape-dot { display: none; }
+html.high-contrast .bk-panel { background: #000 !important; color: #fff; box-shadow: none; }
+html.high-contrast :is(.text-muted, .bk-label, .meta, .call-label, .nav-item) { color: #000 !important; }
+html.high-contrast .bk-panel :is(.text-muted, .bk-label, .meta) { color: #fff !important; }
+html.high-contrast :is(.bk-btn-orange, .bk-btn-ink) { background: #000 !important; color: #fff !important; }
+html.high-contrast :is(.bk-btn-urgent, .bk-chip:not(.bk-chip-blue), .call-tile:first-child) { background: #b00020 !important; color: #fff !important; }
 
-/* ===================================================================
-   CONCENTRIC CORNERS + LAYERED SHADOWS
-   Inner radius = outer radius - padding, so every curve inside a card
-   runs parallel to the card's own curve.
-     card:  radius 28px, padding 18px
-     inside: radius 28 - 18 = 10px (buttons, inputs, tiles, photos)
-   Pill rows and the menu are already concentric (round icons inside
-   a round bar with even padding).
-   Shadows are stacked in layers (contact, mid, ambient), tinted with the
-   dark red of the background, so cards sit naturally on the page.
-   =================================================================== */
-:root {
-  --r-card: 28px;
-  --pad-card: 18px;
-  --r-inner: var(--r-card); /* inner corners = outer corners = 28px (as requested) */
-  --shadow-layers:
-    0 1px 1px rgb(20 2 4 / 0.28),
-    0 3px 6px rgb(30 3 6 / 0.26),
-    0 10px 20px rgb(45 4 8 / 0.28),
-    0 26px 48px -14px rgb(90 8 14 / 0.45);
-}
-
+/* Concentric corners: photos, inputs and buttons inside a card use a smaller radius */
 @layer components {
-  .bk-panel, .bk-sheet, .bk-stack > .bk-panel, .bk-stack > .bk-panel:first-child, .bk-stack > .bk-panel:last-child {
-    border-radius: var(--r-card);
-  }
-  .bk-panel, .bk-sheet { padding: var(--pad-card); }
-
-  /* everything rounded that sits inside a card follows the card's curve */
-  :is(.bk-panel, .bk-sheet) :is(.bk-btn, .bk-input, .call-tile, img, select, textarea),
-  :is(.bk-panel, .bk-sheet) .rounded-2xl,
-  :is(.bk-panel, .bk-sheet) .rounded-xl,
-  :is(.bk-panel, .bk-sheet) .rounded-lg {
-    border-radius: var(--r-inner);
-  }
-  /* round things stay round (profile photos, icon circles, badges) */
-  :is(.bk-panel, .bk-sheet) :is(.rounded-full, .icon-circle, .badge, .bk-chip) { border-radius: 9999px; }
-
-  /* layered shadows: glass highlight on top, then contact + mid + ambient */
-  .bk-panel, .bk-liquid, .bk-stack > .bk-panel:not(:first-child), .bk-sheet {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),
-      inset 0 -1px 0 rgb(255 255 255 / 0.04),
-      var(--shadow-layers);
-  }
-  .bk-row, .search-pill {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.2),
-      0 1px 1px rgb(20 2 4 / 0.25),
-      0 4px 10px rgb(35 3 6 / 0.25),
-      0 14px 28px -12px rgb(90 8 14 / 0.4);
-  }
-  .nav-bar {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.14),
-      0 2px 4px rgb(10 1 2 / 0.4),
-      0 12px 24px rgb(20 2 4 / 0.45),
-      0 30px 60px -20px rgb(90 8 14 / 0.55);
-  }
-  /* red buttons: layered red glow under the glass */
-  .bk-btn-orange, .bk-btn-ink, .bk-liquid-orange {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.45),
-      inset 0 -3px 8px rgb(80 0 6 / 0.35),
-      0 1px 2px rgb(60 0 6 / 0.45),
-      0 4px 10px rgb(150 10 20 / 0.35),
-      0 12px 24px -8px rgb(225 20 28 / 0.55);
-  }
+  :is(.bk-panel, .bk-sheet) :is(img, select, textarea, .call-tile),
+  :is(.bk-panel, .bk-sheet) :is(.rounded-2xl, .rounded-xl, .rounded-lg) { border-radius: var(--r-inner); }
+  :is(.bk-panel, .bk-sheet) :is(.rounded-full, .icon-circle, .badge, .bk-chip, .bk-btn) { border-radius: 9999px; }
 }
 
-/* ===================================================================
-   ALPHA BORDERS + BLENDED GLASS
-   Borders are semi-transparent white, so they take on the colour of
-   whatever is behind them. Fills are lighter and more see-through with a
-   strong blur, so the map pattern, shapes and red glow blend into each
-   surface instead of being covered.
-   =================================================================== */
-:root {
-  --alpha-border: rgb(255 255 255 / 0.16);
-  --alpha-border-strong: rgb(255 255 255 / 0.24);
-  --alpha-fill: rgb(255 255 255 / 0.07);
-  --blend-blur: blur(22px) saturate(1.7) brightness(1.05);
-}
-
-@layer components {
-  /* cards, rows, search, menu: see-through glass with alpha edges */
-  .bk-panel, .bk-liquid, .bk-stack > .bk-panel:not(:first-child),
-  .bk-row, .bk-sheet, .search-pill, .nav-bar, .tabbar, .seg {
-    border: 1px solid var(--alpha-border-strong);
-    background:
-      linear-gradient(160deg, rgb(255 255 255 / 0.13) 0%, rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.02) 100%);
-    -webkit-backdrop-filter: var(--blend-blur);
-    backdrop-filter: var(--blend-blur);
-  }
-  .nav-bar { background: rgb(14 11 12 / 0.45); }
-
-  /* things inside: alpha borders and light see-through fills */
-  .call-tile, .bk-input, .bk-btn-ghost, .bk-btn-line,
-  .nav-circle, .icon-circle, .glass-pill, .lq-pill, .badge:not(.badge-white):not(.badge-red) {
-    border: 1px solid var(--alpha-border-strong);
-    background: var(--alpha-fill);
-  }
-  .bk-input { background: rgb(0 0 0 / 0.18); }
-
-  /* coloured buttons and chips keep their colour, with a soft alpha edge */
-  .bk-btn-orange, .bk-btn-ink, .bk-liquid-orange, .bk-chip:not(.bk-chip-blue),
-  .badge-red, .call-tile:first-child, .call-tile-red {
-    border: 1px solid rgb(255 255 255 / 0.22);
-  }
-  .call-tile:first-child, .call-tile-red { background: linear-gradient(180deg, rgb(240 38 46 / 0.92) 0%, rgb(197 14 22 / 0.92) 100%); }
-
-  /* Tailwind outline helpers used on a few screens: make them alpha too */
-  .border-white\/10, .border-white\/15, .border-white\/20, .border-slate-300, .border-slate-200 { border-color: var(--alpha-border); }
-}
-
-
-/* ===================================================================
-   CAROUSEL FADE: sideways-scrolling rows fade out at their edges with a
-   mask (lib/useFadeEdges.js adds fade-left / fade-right only where more
-   items are hidden). No scrollbar; the fade shows there's more.
-   =================================================================== */
-.fade-x {
-  --fade: 28px;
-  scrollbar-width: none;
-  scroll-behavior: smooth;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-.fade-x::-webkit-scrollbar { display: none; }
-.fade-x.fade-right {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
-}
-.fade-x.fade-left {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade));
-  mask-image: linear-gradient(to right, transparent, #000 var(--fade));
-}
+/* =====================================================================
+   CAROUSEL FADE (lib/useFadeEdges.js): rows fade out at their edges
+   ===================================================================== */
+.fade-x { --fade: 24px; scrollbar-width: none; scroll-behavior: smooth; }
+.fade-x::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.fade-x.fade-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); }
+.fade-x.fade-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade)); mask-image: linear-gradient(to right, transparent, #000 var(--fade)); }
 .fade-x.fade-left.fade-right {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
   mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
 
-
-/* ===================================================================
-   ICON SWAP: when an icon changes (menu tab, voice button...), the new
-   one arrives slightly blurred and smaller, then sharpens. Short and
-   subtle; switched off for people who turned off animations.
-   =================================================================== */
-@keyframes icon-swap {
-  from { filter: blur(4px); opacity: 0.2; transform: scale(0.82); }
-  to   { filter: blur(0);   opacity: 1;   transform: scale(1); }
-}
-.icon-swap { animation: icon-swap 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
-/* the menu: the icon of the tab you just opened blurs in again */
-/* (its own name, so it replays on every tab switch even after the first blur-in) */
-@keyframes icon-swap-tab {
-  from { filter: blur(4px); opacity: 0.2; transform: scale(0.82); }
-  to   { filter: blur(0);   opacity: 1;   transform: scale(1); }
-}
-.nav-active svg { animation: icon-swap-tab 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@media (prefers-reduced-motion: reduce) {
-  .icon-swap, .nav-active svg { animation: none; }
-}
-
-
 /* =====================================================================
-   MOTION SYSTEM: 19 animation and UX principles, each written out below.
-   Everything is short (under 0.4 s), uses transform/opacity/filter only
-   (smooth on cheap phones) and is switched off for people who turned off
-   animations on their phone.
+   MOTION (short, transform/opacity only, off when the phone asks for less motion)
    ===================================================================== */
-:root {
-  /* 14. TIMING: one scale of durations - small things move fast, big things slower */
-  --t-fast: 120ms;   /* press, tiny icons */
-  --t-base: 240ms;   /* buttons, chips, rows */
-  --t-slow: 380ms;   /* cards, pages, celebrations */
-  /* 9. SLOW IN, SLOW OUT: movements ease in and ease out, never start/stop abruptly */
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  /* 11. FOLLOW-THROUGH: a spring that overshoots a little and settles */
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
+/* icon swap: a changed icon arrives slightly blurred, then sharpens */
+@keyframes icon-swap { from { filter: blur(4px); opacity: 0.2; transform: scale(0.85); } to { filter: blur(0); opacity: 1; transform: scale(1); } }
+@keyframes icon-swap-tab { from { filter: blur(3px); opacity: 0.3; transform: scale(0.85); } to { filter: blur(0); opacity: 1; transform: scale(1); } }
+.icon-swap { animation: icon-swap 0.26s var(--ease-out) both; }
 
-/* 3. STAGGERING + 12. ARCS + 11. FOLLOW-THROUGH
-   Each page's blocks arrive one after another, travelling on a gentle curve
-   (up and slightly sideways) and settling with a tiny overshoot. */
+/* page blocks arrive one after another, from 97% size */
 @keyframes enter-arc {
-  0%   { opacity: 0; transform: translate(-10px, 22px) scale(0.97); }
-  60%  { opacity: 1; transform: translate(2px, -3px) scale(1.005); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
-.page-enter > * > * { animation: enter-arc var(--t-slow) var(--ease-out) both; }
-.page-enter > * > *:nth-child(1) { animation-delay: 0ms; }
-.page-enter > * > *:nth-child(2) { animation-delay: 45ms; }
-.page-enter > * > *:nth-child(3) { animation-delay: 90ms; }
-.page-enter > * > *:nth-child(4) { animation-delay: 135ms; }
-.page-enter > * > *:nth-child(5) { animation-delay: 180ms; }
-.page-enter > * > *:nth-child(6) { animation-delay: 225ms; }
-.page-enter > * > *:nth-child(n+7) { animation-delay: 260ms; }
-.stagger > * { animation: enter-arc var(--t-slow) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+.page-enter > * > * { animation: enter-arc var(--t-base) var(--ease-out) both; }
+.page-enter > * > *:nth-child(2) { animation-delay: 30ms; }
+.page-enter > * > *:nth-child(3) { animation-delay: 60ms; }
+.page-enter > * > *:nth-child(4) { animation-delay: 90ms; }
+.page-enter > * > *:nth-child(5) { animation-delay: 120ms; }
+.page-enter > * > *:nth-child(n+6) { animation-delay: 150ms; }
+.stagger > * { animation: enter-arc var(--t-base) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
 
-/* 7. ANTICIPATION + 4. SQUASH AND STRETCH + 1. EXAGGERATION + 11. FOLLOW-THROUGH
-   Pressing a button first squashes it (wider, shorter) as if winding up;
-   letting go springs it back past its size and settles. Main buttons do it
-   a little more strongly (exaggeration), because they matter most. */
-.bk-btn, .bk-row, .call-tile, .glass-pill, .lq-pill, .nav-circle, .nav-active, .icon-circle, .tab, .seg-tab {
-  transition:
-    transform var(--t-slow) var(--ease-spring),
-    background-color var(--t-base) var(--ease-in-out),
-    border-color var(--t-base) var(--ease-in-out),
-    box-shadow var(--t-base) var(--ease-in-out),
-    color var(--t-base) var(--ease-in-out),
-    filter var(--t-base) var(--ease-in-out);
+/* press feedback: everything you tap shrinks to 97% for a moment */
+.bk-btn, .bk-row, .call-tile, .glass-pill, .lq-pill, .chip, .icon-circle, .map-pin {
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease-out,
+    border-color var(--t-fast) ease-out, color var(--t-fast) ease-out, box-shadow var(--t-fast) ease-out;
 }
-.bk-btn:active, .call-tile:active, .glass-pill:active, .lq-pill:active, .nav-circle:active, .nav-active:active {
-  transform: scale(1.04, 0.92);      /* squash */
-  transition-duration: var(--t-fast); /* anticipation is quick */
-  transition-timing-function: var(--ease-out);
-}
-.bk-btn-orange:active, .bk-btn-ink:active { transform: scale(1.07, 0.88); } /* exaggerated for the main action */
-.bk-row:active { transform: scale(0.98); transition-duration: var(--t-fast); }
+.bk-btn:active, .bk-row:active, .call-tile:active, .glass-pill:active, .lq-pill:active, .chip:active { transform: scale(0.97); }
 
-/* 16. SECONDARY ACTION: while a main button is pressed, a soft glow ring
-   spreads behind it, supporting the main squash movement. */
-.bk-btn-orange, .bk-btn-ink { position: relative; }
-.bk-btn-orange::after, .bk-btn-ink::after {
-  content: ""; position: absolute; inset: -4px; border-radius: inherit;
-  box-shadow: 0 0 0 0 rgb(255 59 64 / 0.55);
-  opacity: 0; transition: opacity var(--t-base) var(--ease-out), box-shadow var(--t-slow) var(--ease-out);
-  pointer-events: none;
-}
-.bk-btn-orange:active::after, .bk-btn-ink:active::after { opacity: 1; box-shadow: 0 0 0 8px rgb(255 59 64 / 0); transition-duration: 0s, var(--t-slow); }
+/* origin-aware pop for badges and chips */
+@keyframes grow-from-origin { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+.badge, .bk-chip { transform-origin: left center; animation: grow-from-origin var(--t-base) var(--ease-out) both; }
 
-/* 2. ORIGIN AWARENESS: things grow out of where they come from. The menu
-   pill opens from its icon side; badges and chips pop from their left;
-   celebrations burst from their centre; dropdown-style rows from the top. */
-@keyframes grow-from-origin { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
-.nav-active { transform-origin: left center; animation: grow-from-origin var(--t-base) var(--ease-spring) both; }
-.badge, .bk-chip { transform-origin: left center; animation: grow-from-origin var(--t-base) var(--ease-spring) both; animation-delay: 120ms; }
-.celebrate { transform-origin: center; }
+/* bigger invisible tap area around small chips (Fitts's law) */
+.lq-pill, .glass-pill, .chip { position: relative; }
+.lq-pill::before, .glass-pill::before, .chip::before { content: ""; position: absolute; inset: -6px; }
 
-/* 8. FITTS'S LAW: things you tap are big enough (at least 44 px tall) and
-   small chips get an invisible larger tap area around them. */
-.bk-btn, .lq-pill, .glass-pill { min-height: 44px; }
-.badge, .bk-chip { position: relative; }
-.lq-pill::before, .glass-pill::before {
-  content: ""; position: absolute; inset: -6px; /* bigger invisible tap target */
-}
-.lq-pill, .glass-pill { position: relative; }
+/* the one action that matters most (alerts) gets a slow teal ring */
+@keyframes standout-ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(0 73 79 / 0); } 50% { box-shadow: 0 0 0 6px rgb(0 73 79 / 0.14); } }
+.standout { animation: standout-ring 2.4s var(--ease-in-out) infinite; }
 
-/* 13. VON RESTORFF EFFECT: the one action that matters most on a screen
-   looks different from everything else - a slow pulsing ring
-   ("Turn on alerts" and the 112 emergency tile). */
-@keyframes standout-ring {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(255 59 64 / 0.0), 0 10px 24px -10px rgb(225 20 28 / 0.7); }
-  50%      { box-shadow: 0 0 0 7px rgb(255 59 64 / 0.18), 0 10px 24px -10px rgb(225 20 28 / 0.7); }
-}
-.standout, .call-tile:first-child { animation: standout-ring 2.4s var(--ease-in-out) infinite; }
-
-/* 17. SOLID DRAWING: one light source for everything - light from above
-   (bright top edge), shadow below - so every surface feels solid and
-   consistent in depth. */
-.bk-btn:not(.bk-btn-orange):not(.bk-btn-ink), .badge:not(.badge-red), .bk-chip.bk-chip-blue, .call-tile:not(:first-child), .icon-circle, .nav-circle {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 2px 6px rgb(20 2 4 / 0.3);
-}
-
-/* 15. INTERRUPTIBLE MOTION: everything you can touch uses transitions (not
-   one-way animations), so if you tap again halfway, it simply turns around
-   from where it is instead of finishing first. (See the transition list above.) */
-
-/* 6. DOHERTY THRESHOLD: feedback in under 0.4 s - presses respond at once
-   (above) and loading pages show a moving bar + grey placeholders at once. */
+/* loading: a moving bar at the top + grey placeholders */
 @keyframes load-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
-.load-bar {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; overflow: hidden;
-}
-.load-bar::after {
-  content: ""; position: absolute; inset: 0; width: 40%;
-  background: linear-gradient(90deg, transparent, #ff3b40, transparent);
-  animation: load-bar 0.9s var(--ease-in-out) infinite;
-}
+.load-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; overflow: hidden; }
+.load-bar::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, var(--color-primary), transparent); animation: load-bar 0.9s var(--ease-in-out) infinite; }
 @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 .skeleton {
-  border-radius: var(--r-card, 28px);
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.05) 25%, rgb(255 255 255 / 0.12) 50%, rgb(255 255 255 / 0.05) 75%);
+  border-radius: var(--r-card);
+  background: linear-gradient(90deg, #eceeee 25%, #f5f7f7 50%, #eceeee 75%);
   background-size: 200% 100%;
   animation: shimmer 1.2s linear infinite;
 }
 
-/* 19. PEAK-END RULE (with 12. ARCS and 11. FOLLOW-THROUGH): the best moments
-   (sighting sent, found person registered, reunited) end with a celebration:
-   a check mark that draws itself and confetti flying out on curved paths. */
-.celebrate { position: relative; display: inline-block; }
+/* celebrations (sighting sent, reunited): a check that draws itself + confetti */
+.celebrate { position: relative; display: inline-block; transform-origin: center; animation: pop-in var(--t-slow) var(--ease-spring) both; }
 .celebrate-check { width: 100%; height: 100%; overflow: visible; }
-.celebrate-check circle {
-  stroke: #ff3b40; stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: 151;
-  animation: draw 0.5s var(--ease-out) 0.05s forwards;
-  filter: drop-shadow(0 0 6px rgb(255 59 64 / 0.6));
-}
-.celebrate-check path {
-  stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 40; stroke-dashoffset: 40;
-  animation: draw 0.35s var(--ease-out) 0.45s forwards;
-}
+.celebrate-check circle { stroke: var(--color-found); stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw 0.5s var(--ease-out) 0.05s forwards; }
+.celebrate-check path { stroke: var(--color-found); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.35s var(--ease-out) 0.45s forwards; }
+.bk-panel .celebrate-check circle, .bk-panel .celebrate-check path { stroke: #fff; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.celebrate { animation: pop-in var(--t-slow) var(--ease-spring) both; }
-@keyframes pop-in { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes pop-in { 0% { transform: scale(0.97); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 .confetti {
   position: absolute; left: 50%; top: 50%; width: 7px; height: 11px; border-radius: 2px;
   background: var(--c); opacity: 0;
-  animation: confetti-arc 0.9s var(--ease-out) forwards;
-  animation-delay: calc(0.35s + var(--i) * 12ms);
+  animation: confetti-arc 0.9s var(--ease-out) forwards; animation-delay: calc(0.35s + var(--i) * 12ms);
 }
-/* the piece flies out along its angle, rises, then falls on a curve */
 @keyframes confetti-arc {
-  0%   { opacity: 1; transform: rotate(var(--a)) translateY(0) rotate(0deg); }
-  55%  { opacity: 1; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(200deg); }
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) rotate(0deg); }
+  55% { opacity: 1; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(200deg); }
   100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -0.75)) translateX(10px) rotate(360deg); }
 }
 
-/* 18. FREQUENCY OF USE and 10. HICK'S LAW live in components/QuickLinks.jsx:
-   the shortcuts you use most move to the top, and only 3 are shown at once. */
-
-/* 5. RUBBER BANDING lives in lib/useFadeEdges.js: pulling a carousel past
-   its end stretches it with resistance and springs back. */
-
-@media (prefers-reduced-motion: reduce) {
-  .page-enter > * > *, .stagger > *, .nav-active, .badge, .bk-chip, .standout, .call-tile:first-child,
-  .celebrate, .confetti, .celebrate-check circle, .celebrate-check path, .load-bar::after, .skeleton {
-    animation: none !important;
-  }
-  .celebrate-check circle, .celebrate-check path { stroke-dashoffset: 0; }
-}
-
-
-/* =====================================================================
-   INTERACTION DETAILS
-   ===================================================================== */
-
-/* INSTANT THEME SWITCH: while html has .theme-switching (one frame), nothing
-   transitions, so the new theme appears at once. */
-html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
-  transition: none !important;
-}
-
-/* SCALE FROM 0.97: things that appear start at 97% size (not from 0), which
-   feels close and calm instead of "zooming in from nowhere". */
-@keyframes grow-from-origin { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
-@keyframes enter-arc {
-  0%   { opacity: 0; transform: translate(-6px, 14px) scale(0.97); }
-  60%  { opacity: 1; transform: translate(1px, -2px) scale(1.003); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1); }
-}
-@keyframes pop-in { 0% { transform: scale(0.97); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-
-/* SHAKE ON ERROR: an error message gives a short sideways shake when it
-   appears, so you notice it straight away. */
+/* shake on error */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   15% { transform: translateX(-7px); } 30% { transform: translateX(6px); }
@@ -1094,20 +467,27 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 }
 p.text-red-600, span.text-red-600, [role="alert"] { animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
 
-/* TRANSFORM, NOT LEFT: everything that moves uses transform (the phone's
-   graphics chip moves it smoothly); left/top would re-layout the page on
-   every frame. Moving things are hinted to the browser: */
-.tab-indicator, .seg-pill, .fade-x, main, .tooltip { will-change: transform; }
+/* instant theme switch: no transitions for the one frame while the look changes */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 
-/* TOOLTIPS (computers only; lib/tooltips.js does the skip-delay timing) */
+.fade-x, main, .tooltip { will-change: transform; }
+
+/* tooltips (computers only; lib/tooltips.js does the skip-delay timing) */
 .tooltip {
   position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
-  padding: 6px 10px; border-radius: 10px;
-  font-size: 0.75rem; font-weight: 600; color: #fff; white-space: nowrap;
-  background: rgb(20 17 18 / 0.92); border: 1px solid rgb(255 255 255 / 0.18);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+  padding: 6px 10px; border-radius: 8px;
+  font-size: 0.75rem; font-weight: 600; color: #eff1f1; white-space: nowrap;
+  background: #2d3131;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
   opacity: 0; scale: 0.97;
-  transition: opacity 0.14s ease, scale 0.14s ease;
+  transition: opacity 0.12s ease, scale 0.12s ease;
 }
 .tooltip.show { opacity: 1; scale: 1; }
-.tooltip.instant { transition: none; }   /* skip delay: the next one appears instantly */
+.tooltip.instant { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter > * > *, .stagger > *, .badge, .bk-chip, .standout, .celebrate, .confetti,
+  .celebrate-check circle, .celebrate-check path, .load-bar::after, .skeleton, .icon-swap,
+  .nav-item svg, .live-dot { animation: none !important; }
+  .celebrate-check circle, .celebrate-check path { stroke-dashoffset: 0; }
+}

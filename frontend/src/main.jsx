@@ -5,9 +5,13 @@
 import { StrictMode, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
-// Figtree: the app's font, stored inside the app (no Google Fonts call).
-// One small file covers every weight; Hindi uses the phone's Devanagari font.
-import '@fontsource-variable/figtree'
+// The design's fonts, stored inside the app (no Google Fonts call):
+//   Space Grotesk = headings, Instrument Sans = text, Space Mono = times/numbers.
+// Indian scripts (Hindi, Tamil...) use the phone's own fonts.
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/instrument-sans'
+import '@fontsource/space-mono/400.css'
+import '@fontsource/space-mono/700.css'
 import './index.css'
 import './i18n' // load translations before anything is shown
 import { setupHaptics } from './lib/haptics'

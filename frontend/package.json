@@ -11,6 +11,9 @@
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@fontsource/space-mono": "^5.3.0",
     "@supabase/supabase-js": "^2.119.2",
     "firebase": "^13.4.0",
     "i18next": "^27.2.9",

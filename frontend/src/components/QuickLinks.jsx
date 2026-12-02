@@ -47,9 +47,9 @@ export default function QuickLinks() {
         <Link key={l.to} to={l.to} onClick={() => count(l.to)} className="bk-row" style={{ '--i': idx }}>
           <span className="flex items-center gap-3">
             <span className="icon-circle"><Icon name={l.icon} className="w-5 h-5" /></span>
-            <span>{l.title}{l.sub && <span className="text-muted text-sm"> · {l.sub}</span>}</span>
+            <span className="font-semibold">{l.title}{l.sub && <span className="text-muted text-sm font-normal"> · {l.sub}</span>}</span>
           </span>
-          <Icon name="chevron" className="w-5 h-5 text-white/70" />
+          <Icon name="chevron" className="w-5 h-5 text-outline" />
         </Link>
       ))}
       {hidden > 0 && (

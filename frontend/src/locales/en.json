@@ -70,7 +70,20 @@
     "togetherTitle": "Every share, every look counts",
     "togetherText": "Lumen works because people help each other. Turn on alerts and share posters: you could be the one who brings someone home.",
     "more": "More ({{count}})",
-    "less": "Show less"
+    "less": "Show less",
+    "filterPeople": "People",
+    "filterPets": "Pets",
+    "openReport": "Open Report",
+    "sighting": "Sighting",
+    "urgent": "Urgent",
+    "missingLabel": "Missing",
+    "activeNearby": "{{count}} active",
+    "allPins": "All ({{count}})",
+    "peopleCount": "People ({{count}})",
+    "petsCount": "Pets ({{count}})",
+    "kmAway": "{{km}} km away",
+    "centerMe": "Center on my location",
+    "liveMap": "Live Map"
   },
   "alerts": {
     "title": "🔔 Alerts near you",

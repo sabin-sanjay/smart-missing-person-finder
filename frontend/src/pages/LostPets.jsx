@@ -109,10 +109,10 @@ export default function LostPets() {
       {/* ---- Everyone's missing pets ---- */}
       <section className="space-y-3">
         <h3 className="bk-label">{t('pets.missingNow')}</h3>
-        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t('pets.species')}>
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label={t('pets.species')}>
           {['all', ...SPECIES].map((s) => (
             <button key={s} type="button" onClick={() => setFilter(s)} aria-pressed={filter === s}
-              className={`glass-pill text-xs font-semibold px-4 py-2 shrink-0 ${filter === s ? '!bg-white !text-black' : ''}`}>
+              className="chip shrink-0">
               {s === 'all' ? t('pets.all') : `${SPECIES_EMOJI[s]} ${t(`pets.sp_${s}`)}`}
             </button>
           ))}

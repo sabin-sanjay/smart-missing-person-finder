@@ -70,7 +70,20 @@
     "togetherTitle": "हर शेयर, हर नज़र मायने रखती है",
     "togetherText": "Lumen इसलिए काम करता है क्योंकि लोग एक-दूसरे की मदद करते हैं। अलर्ट चालू करें और पोस्टर शेयर करें: किसी को घर पहुँचाने वाले आप हो सकते हैं।",
     "more": "और ({{count}})",
-    "less": "कम दिखाएँ"
+    "less": "कम दिखाएँ",
+    "filterPeople": "लोग",
+    "filterPets": "पालतू",
+    "openReport": "रिपोर्ट खोलें",
+    "sighting": "देखा",
+    "urgent": "अति आवश्यक",
+    "missingLabel": "लापता",
+    "activeNearby": "{{count}} सक्रिय",
+    "allPins": "सभी ({{count}})",
+    "peopleCount": "लोग ({{count}})",
+    "petsCount": "पालतू ({{count}})",
+    "kmAway": "{{km}} कि.मी. दूर",
+    "centerMe": "मेरी जगह पर ले चलें",
+    "liveMap": "लाइव नक्शा"
   },
   "alerts": {
     "title": "🔔 आपके आस-पास के अलर्ट",

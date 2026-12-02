@@ -62,9 +62,9 @@ export default function Layout() {
   // The items in the bottom menu. To add a menu item later, add a line here.
   // The last item shows "Login" or "Profile" depending on whether you're logged in.
   const menuItems = [
-    { to: '/', label: t('nav.home'), icon: 'home' },
+    { to: '/', label: t('nav.home'), icon: 'grid' },
     { to: '/map', label: t('nav.map'), icon: 'map' },
-    { to: '/report', label: t('nav.report'), icon: 'pin' },
+    { to: '/report', label: t('nav.report'), icon: 'addCircle' },
     session
       ? { to: '/profile', label: t('nav.profile'), icon: 'user' }
       : { to: '/login', label: t('nav.login'), icon: 'user' },
@@ -72,24 +72,22 @@ export default function Layout() {
 
   return (
     <div className="min-h-dvh flex flex-col">
-      {/* Plain off-white page behind everything */}
       <div className="lq-backdrop" aria-hidden="true" />
 
-      {/* Top bar: a dark rounded panel with logo + name, and a blue language chip.
+      {/* Top bar (Lookout design): light bar with a thin line under it, a teal
+          logo tile + "Lumen", and two small outlined pills (text size, language).
           "sticky top-0" keeps it on screen while you scroll. */}
       <header
-        className="sticky top-0 z-10 px-3 pb-2"
-        style={{ paddingTop: 'calc(env(safe-area-inset-top) + 0.6rem)' }}
+        className="top-bar sticky top-0 z-20"
+        style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
-        <div className="bk-panel !py-3.5 flex items-center justify-between gap-2 max-w-xl mx-auto">
-          <NavLink to="/" className="flex items-center gap-2.5 min-w-0" aria-label={t('nav.home')}>
-            <img src="/favicon.svg" alt="" width="32" height="32" className="w-8 h-8 rounded-[10px]" />
-            <span className="text-[1.45rem] font-light tracking-[-0.03em] text-white">
-              {t('app.title')}<sup className="text-[0.55em] text-tangerine ml-0.5">●</sup>
-            </span>
+        <div className="flex items-center justify-between gap-2 max-w-xl mx-auto px-4 py-3">
+          <NavLink to="/" className="flex items-center gap-2 min-w-0" aria-label={t('nav.home')}>
+            <span className="logo-tile"><Icon name="radar" className="w-[18px] h-[18px]" strokeWidth={2} /></span>
+            <span className="font-display text-[1.25rem] font-semibold leading-none text-on-surface">{t('app.title')}</span>
           </NavLink>
           {/* Text size / high contrast ("Aa") */}
-          <label className="relative glass-pill text-xs font-bold px-3 py-2 ml-auto" data-tip={t('a11y.label')}>
+          <label className="relative glass-pill text-xs font-bold px-3 py-1.5 ml-auto" data-tip={t('a11y.label')}>
             <span aria-hidden="true">Aa</span>
             <select
               defaultValue={getA11yMode()}
@@ -100,12 +98,11 @@ export default function Layout() {
               {A11Y_MODES.map((m) => <option key={m} value={m}>{t(`a11y.${m}`)}</option>)}
             </select>
           </label>
-          {/* Language menu: the phone's own list pops up (easy on small screens).
-              The list itself is dark with white text so every language is readable. */}
-          <label className="relative glass-pill text-xs font-semibold px-3.5 py-2 flex items-center gap-1.5" data-tip="Language">
+          {/* Language menu: the phone's own list pops up (easy on small screens) */}
+          <label className="relative glass-pill text-xs font-semibold px-3 py-1.5 flex items-center gap-1.5" data-tip="Language">
             <Icon name="globe" className="w-4 h-4" />
             <span aria-hidden="true">{LANGUAGE_NAMES[i18n.resolvedLanguage] ?? 'English'}</span>
-            <span aria-hidden="true" className="opacity-70">▾</span>
+            <span aria-hidden="true" className="opacity-60">▾</span>
             <select
               value={i18n.resolvedLanguage}
               onChange={(e) => changeLanguage(e.target.value)}
@@ -120,14 +117,14 @@ export default function Layout() {
         </div>
       </header>
 
-      {/* The current page appears here. Extra space at the bottom (pb-28)
+      {/* The current page appears here. Extra space at the bottom (pb-24)
           stops the menu from covering the content. */}
-      <main ref={mainRef} className="relative z-[1] flex-1 w-full max-w-xl mx-auto px-3 pt-1 pb-28">
+      <main ref={mainRef} className="relative z-[1] flex-1 w-full max-w-xl mx-auto px-4 pt-4 pb-24">
         {waiting > 0 && (
-          <div className="bk-row !rounded-2xl !p-3 mb-3 text-sm">
+          <div className="bk-row !p-3 mb-3 text-sm">
             <span>📶 {t('report.queued', { count: waiting })}</span>
             <button type="button" onClick={() => flushQueue().then(() => pendingCount().then(setWaiting))}
-              className="bk-btn bk-btn-ghost !py-2 !px-3 !text-xs">{t('report.sendNow')}</button>
+              className="bk-btn bk-btn-ghost !min-h-0 !py-1.5 !px-3 !text-xs">{t('report.sendNow')}</button>
           </div>
         )}
         <div key={pathname} className="page-enter">
@@ -135,32 +132,22 @@ export default function Layout() {
         </div>
       </main>
 
-      {/* Bottom menu (like the reference): a black glass bar holding round
-          glass buttons. The open page becomes a white pill with its name. */}
+      {/* Bottom menu (Lookout design): a white bar along the bottom edge with an
+          icon + label for each page. The open page is teal, its icon in a soft pill. */}
       <nav
-        className="fixed inset-x-0 bottom-0 px-3 z-10"
-        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.7rem)' }}
+        aria-label="Primary navigation"
+        className="nav-bar fixed inset-x-0 bottom-0 z-30"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <ul className="nav-bar flex items-center gap-2 max-w-md mx-auto rounded-full p-1.5">
+        <ul className="grid grid-cols-4 max-w-xl mx-auto px-2 py-1">
           {menuItems.map((item) => (
-            <li key={item.to} className="contents">
-              {/* NavLink knows which page is open. "end" = Home only on exactly "/". */}
-              <NavLink
-                to={item.to}
-                end={item.to === '/'}
-                aria-label={item.label}
-                data-tip={item.label}
-                className={({ isActive }) =>
-                  'flex items-center justify-center gap-2 h-12 rounded-full text-sm font-semibold transition-all ' +
-                  (isActive ? 'nav-active flex-1 px-4' : 'nav-circle w-12 shrink-0')
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <Icon name={item.icon} className="w-[20px] h-[20px]" strokeWidth={1.9} />
-                    {isActive && <span>{item.label}</span>}
-                  </>
-                )}
+            <li key={item.to}>
+              {/* NavLink knows which page is open (adds aria-current="page"). "end" = Home only on exactly "/". */}
+              <NavLink to={item.to} end={item.to === '/'} className="nav-item" data-tip={item.label}>
+                <span className="nav-icon">
+                  <Icon name={item.icon} className="w-[22px] h-[22px]" strokeWidth={1.8} />
+                </span>
+                <span>{item.label}</span>
               </NavLink>
             </li>
           ))}

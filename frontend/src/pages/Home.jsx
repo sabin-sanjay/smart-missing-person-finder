@@ -1,13 +1,15 @@
-// Home.jsx: the first page people see ("dark panel" design).
+// Home.jsx: the first page people see (Lookout design: light page, white
+// report cards, teal main buttons, red only for urgent things).
 // It loads the latest APPROVED (active) cases from the Supabase database.
 // The security rules decide what comes back. Pending cases are never shown here.
 // All visible words come from the translation files (t('home.…')).
 //
 // Layout, top to bottom:
-//   1. Joined panels: "Help bring them home." + numbers, then the alerts on/off panel
-//   2. Quick search + two outlined rows: Who is this? / Live map
-//   3. Filter chips: All / Last 24 h / Children
-//   4. One joined pair of panels per missing person
+//   1. Teal hero card: "Help bring them home." + numbers, then the alerts card
+//   2. Search + shortcut rows (Lost pets, Who is this?, ...)
+//   3. Emergency numbers
+//   4. Filter chips: All / People / Pets / Last 24 h / Children
+//   5. One report card per missing person or pet
 
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
@@ -32,9 +34,15 @@ function missingFor(dateString, t) {
 // The filter chips. Each one is a test that a case must pass.
 const FILTERS = {
   all: () => true,
+  people: (c) => c.kind !== 'pet',
+  pets: (c) => c.kind === 'pet',
   recent: (c) => Date.now() - new Date(c.last_seen_at).getTime() < DAY,
-  children: (c) => c.age != null && c.age < 18,
+  children: (c) => c.kind !== 'pet' && c.age != null && c.age < 18,
 }
+
+// "Urgent" = a child, or last seen in the last 24 hours
+const isUrgent = (c) => FILTERS.recent(c) || FILTERS.children(c)
+const SPECIES_EMOJI = { dog: '🐕', cat: '🐈', bird: '🦜', other: '🐾' }
 
 export default function Home() {
   const filtersRef = useFadeEdges() // filter chips fade out at the edges when they scroll
@@ -57,7 +65,7 @@ export default function Home() {
       // (fewer columns = less data on slow internet).
       const { data, error } = await supabase
         .from('missing_persons')
-        .select('id, full_name, age, gender, photo_path, last_seen_at, last_seen_address, alert_radius_km')
+        .select('id, full_name, age, gender, photo_path, last_seen_at, last_seen_address, alert_radius_km, kind, species, breed, description')
         .eq('status', 'active')
         .order('created_at', { ascending: false })
         .limit(30)
@@ -93,7 +101,7 @@ export default function Home() {
           <span className="shape-ring w-40 h-40 -right-16 -top-20" aria-hidden="true" />
           <span className="shape-ring shape-ring-red w-16 h-16 right-4 top-4" aria-hidden="true" />
           <span className="badge badge-live mb-3"><span className="live-dot" />{t('badges.live')}</span>
-          <h2 className="text-[2.15rem] leading-[1.08] tracking-[-0.02em] text-sky-ink max-w-[85%]">
+          <h2 className="text-[1.9rem] font-bold leading-[1.1] tracking-[-0.02em] text-white max-w-[90%]">
             {t('home.heroTitle')}.
           </h2>
           <div className="grid grid-cols-2 gap-4 mt-6">
@@ -111,7 +119,7 @@ export default function Home() {
         <AlertsCard />
       </div>
 
-      {/* 2. Search + quick links (light outlined rows) */}
+      {/* 2. Search + quick links */}
       <label className="search-pill">
         <span className="icon-circle icon-circle-white"><Icon name="search" className="w-5 h-5" /></span>
         <input
@@ -119,16 +127,16 @@ export default function Home() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t('home.search')}
-          className="w-full bg-transparent outline-none text-[15px] text-white placeholder:text-white/60"
+          className="w-full bg-transparent outline-none text-[15px] text-on-surface placeholder:text-muted"
         />
       </label>
       <QuickLinks />
 
 
       {/* Emergency help: one tap to call, or find the nearest police / hospital */}
-      <section className="bk-panel">
+      <section className="bk-sheet">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-lg">{t('emergency.title')}</h3>
+          <h3 className="text-lg font-semibold">{t('emergency.title')}</h3>
           <span className="badge badge-red">24×7</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
@@ -152,18 +160,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Heading + filter chips */}
-      <div className="flex items-center justify-between gap-2 mt-3 px-1">
-        <h3 className="text-xl tracking-tight">{t('home.casesTitle')}</h3>
-        <div ref={filtersRef} className="fade-x flex gap-1.5 overflow-x-auto" role="group" aria-label={t('home.casesTitle')}>
-          {Object.keys(FILTERS).map((key) => (
-            <button key={key} onClick={() => setFilter(key)} aria-pressed={filter === key}
-              className={'font-mono rounded-full px-3 py-1.5 text-[11px] font-medium uppercase tracking-wide whitespace-nowrap border ' +
-                (filter === key ? 'bg-white text-[#161214] border-white' : 'border-white/30 text-white bg-white/10')}>
-              {t(`home.filter${key[0].toUpperCase()}${key.slice(1)}`)}
-            </button>
-          ))}
-        </div>
+      {/* 4. Heading + filter chips */}
+      <div className="flex items-center justify-between gap-2 mt-3 px-0.5">
+        <h3 className="text-[1.25rem] font-semibold">{t('home.casesTitle')}</h3>
+        <span className="meta">{t('home.activeNearby', { count: cases.length })}</span>
+      </div>
+      <div ref={filtersRef} className="fade-x flex gap-2 overflow-x-auto -mt-1 pb-0.5" role="group" aria-label={t('home.casesTitle')}>
+        {Object.keys(FILTERS).map((key) => (
+          <button key={key} type="button" onClick={() => setFilter(key)} aria-pressed={filter === key} className="chip shrink-0">
+            {key === 'people' && <Icon name="user" className="w-4 h-4" />}
+            {key === 'pets' && <Icon name="paw" className="w-4 h-4" />}
+            {t(`home.filter${key[0].toUpperCase()}${key.slice(1)}`)}
+          </button>
+        ))}
       </div>
 
       {/* 4. Cases. Show ONE of: loading, error, empty, or the panels */}
@@ -174,53 +183,46 @@ export default function Home() {
         <p className="text-muted text-sm px-1">{t('home.noMatch')}</p>
       )}
 
-      {shown.map((c) => {
-        const gone = missingFor(c.last_seen_at, t)
-        return (
-          <article key={c.id} className="bk-stack">
-            {/* Top panel: photo, name, "missing for" chip */}
-            <Link to={`/case/${c.id}`} className="bk-panel flex items-center gap-3.5">
-              <img src={casePhotoUrl(c.photo_path)} alt={c.full_name} loading="lazy"
-                className="w-14 h-14 rounded-full object-cover bg-white/10 ring-2 ring-tangerine shrink-0" />
-              <p className="flex-1 min-w-0 leading-tight">
-                <span className="block text-xl truncate">{c.full_name}</span>
-                {c.age != null && <span className="text-white/60 text-sm">{c.age}</span>}
-                <span className="flex flex-wrap gap-1.5 mt-1.5">
-                  {FILTERS.recent(c) && <span className="badge badge-white">{t('badges.new')}</span>}
-                  {FILTERS.children(c) && <span className="badge badge-red">{t('badges.child')}</span>}
-                  {c.alert_radius_km && (
-                    <span className="badge"><Icon name="pin" className="w-3 h-3" strokeWidth={2} />{t('badges.km', { km: c.alert_radius_km })}</span>
-                  )}
-                </span>
-              </p>
-              <span className="bk-chip">{t('home.missingChip')}</span>
-            </Link>
-            <div className="bk-notch" aria-hidden="true" />
-            {/* Bottom panel: details + buttons */}
-            <div className="bk-panel">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="bk-label">{t('home.missingFor')}</p>
-                  <p className="bk-num text-4xl leading-none mt-1 text-sky-ink">
-                    {gone.value}<span className="text-base ml-1 text-white/70">{gone.unit}</span>
-                  </p>
+      {/* 5. One report card per case (Lookout "card-action" style) */}
+      <div className="flex flex-col gap-3 stagger">
+        {shown.map((c, i) => {
+          const gone = missingFor(c.last_seen_at, t)
+          const pet = c.kind === 'pet'
+          const title = pet
+            ? [c.full_name, c.breed || t(`pets.sp_${c.species || 'other'}`)].join(' · ')
+            : `${c.full_name}${c.age != null ? `, ${c.age}` : ''}`
+          const detail = [c.last_seen_address || t('home.locationOnMap'), c.description].filter(Boolean).join(' · ')
+          return (
+            <article key={c.id} className="bk-sheet !p-3 flex flex-col gap-3" style={{ '--i': i }}>
+              <Link to={`/case/${c.id}`} className="flex items-center gap-3">
+                <img src={casePhotoUrl(c.photo_path)} alt={c.full_name} loading="lazy"
+                  className="w-16 h-16 !rounded-[10px] object-cover shrink-0 bg-surface-container" />
+                <div className="min-w-0 flex-1 flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <h4 className="font-display text-base font-semibold truncate">
+                      {pet && <span aria-hidden="true">{SPECIES_EMOJI[c.species] || '🐾'} </span>}{title}
+                    </h4>
+                    <span className={isUrgent(c) ? 'bk-chip shrink-0' : 'bk-chip bk-chip-blue shrink-0'}>
+                      {isUrgent(c) ? t('home.urgent') : t('home.missingLabel')}
+                    </span>
+                  </div>
+                  <p className="text-sm text-on-surface-variant truncate">{detail}</p>
+                  <span className="meta">
+                    {gone.value}{gone.unit} · {t('badges.km', { km: c.alert_radius_km })}
+                  </span>
                 </div>
-                <div className="min-w-0">
-                  <p className="bk-label">{t('home.lastSeenLabel')}</p>
-                  <p className="mt-1 text-sm truncate">{c.last_seen_address || t('home.locationOnMap')}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5 mt-5">
-                <Link to={`/report?case=${c.id}`} className="bk-btn bk-btn-orange">{t('home.reportOne')}</Link>
-                <Link to={`/case/${c.id}`} className="bk-btn bk-btn-ghost">{t('home.details')}</Link>
-              </div>
-            </div>
-          </article>
-        )
-      })}
+              </Link>
+              <footer className="flex items-center gap-2">
+                <Link to={`/case/${c.id}`} className="bk-btn bk-btn-orange flex-1 !min-h-10 !py-2">{t('home.openReport')}</Link>
+                <Link to={`/report?case=${c.id}`} className="bk-btn bk-btn-urgent !min-h-10 !py-2">{t('home.sighting')}</Link>
+              </footer>
+            </article>
+          )
+        })}
+      </div>
 
       {/* 5. "Together" card: a heart in a helping hand */}
-      <section className="bk-panel mt-3 overflow-hidden">
+      <section className="bk-sheet mt-3 overflow-hidden">
         <span className="shape-ring w-32 h-32 -right-10 -bottom-12" aria-hidden="true" />
         <span className="shape-dot w-2.5 h-2.5 right-7 bottom-7" aria-hidden="true" />
         <div className="flex flex-wrap gap-1.5 mb-3">
@@ -229,8 +231,8 @@ export default function Home() {
           <span className="badge"><Icon name="lock" className="w-3 h-3" strokeWidth={2} />{t('badges.private')}</span>
         </div>
         <div>
-          <h3 className="text-lg leading-snug">{t('home.togetherTitle')}</h3>
-          <p className="text-[0.85rem] text-white/65 mt-1">{t('home.togetherText')}</p>
+          <h3 className="text-lg font-semibold leading-snug">{t('home.togetherTitle')}</h3>
+          <p className="text-[0.85rem] text-on-surface-variant mt-1">{t('home.togetherText')}</p>
         </div>
       </section>
     </div>
