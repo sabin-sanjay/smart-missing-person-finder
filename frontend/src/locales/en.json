@@ -87,7 +87,12 @@
     "petsCount": "Pets ({{count}})",
     "kmAway": "{{km}} km away",
     "centerMe": "Center on my location",
-    "liveMap": "Live Map"
+    "liveMap": "Live Map",
+    "foundLabel": "Found",
+    "recentlyFound": "Recently found – reunited",
+    "noActiveTitle": "No one is missing right now",
+    "noActiveText": "If someone or a pet is missing, post an alert. People nearby will be told at once.",
+    "postAlert": "Post an alert"
   },
   "alerts": {
     "title": "🔔 Alerts near you",
