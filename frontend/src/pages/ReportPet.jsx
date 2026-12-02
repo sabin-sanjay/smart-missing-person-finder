@@ -26,7 +26,8 @@ const LocationPicker = lazy(() => import('../components/LocationPicker.jsx'))
 export const SPECIES = ['dog', 'cat', 'bird', 'other']
 export const SPECIES_EMOJI = { dog: '🐕', cat: '🐈', bird: '🦜', other: '🐾' }
 
-export default function ReportPet() {
+// embedded = shown inside the Post Alert tab (then the page title is left out)
+export default function ReportPet({ embedded = false }) {
   const { t } = useTranslation()
   const { user } = useAuth()
   const navigate = useNavigate()
@@ -122,7 +123,7 @@ export default function ReportPet() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-      <h2 className="bk-liquid bk-title">{t('pets.reportTitle')}</h2>
+      {!embedded && <h2 className="bk-liquid bk-title">{t('pets.reportTitle')}</h2>}
 
       {/* ---- Photo ---- */}
       <section className="bk-sheet space-y-2">

@@ -5,11 +5,11 @@
 // All visible words come from the translation files (t('home.…')).
 //
 // Layout, top to bottom:
-//   1. Teal hero card: "Help bring them home." + numbers, then the alerts card
-//   2. Search + shortcut rows (Lost pets, Who is this?, ...)
-//   3. Emergency numbers
-//   4. Filter chips: All / People / Pets / Last 24 h / Children
-//   5. One report card per missing person or pet
+//   1. Search + filter chips (All / People / Pets / Last 24 h / Children)
+//   2. One report card per missing person or pet  <- FIRST, at the top
+//   3. Teal hero card with numbers, then the alerts card
+//   4. Shortcut rows (Lost pets, Who is this?, ...)
+//   5. Emergency numbers
 
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
@@ -94,32 +94,8 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-3">
-      {/* 1. Hero + alerts, joined by a notch */}
-      <div className="bk-stack">
-        <section className="bk-panel !pt-6 overflow-hidden">
-          {/* decorative shapes: two glass rings in the corner */}
-          <span className="shape-ring w-40 h-40 -right-16 -top-20" aria-hidden="true" />
-          <span className="shape-ring shape-ring-red w-16 h-16 right-4 top-4" aria-hidden="true" />
-          <span className="badge badge-live mb-3"><span className="live-dot" />{t('badges.live')}</span>
-          <h2 className="text-[1.9rem] font-bold leading-[1.1] tracking-[-0.02em] text-white max-w-[90%]">
-            {t('home.heroTitle')}.
-          </h2>
-          <div className="grid grid-cols-2 gap-4 mt-6">
-            <div>
-              <p className="bk-label">{t('home.statMissing')}</p>
-              <p className="bk-num text-3xl mt-0.5">{loading ? '–' : cases.length}</p>
-            </div>
-            <div>
-              <p className="bk-label">{t('home.newToday')}</p>
-              <p className="bk-num text-3xl mt-0.5 text-tangerine">{loading ? '–' : newToday}</p>
-            </div>
-          </div>
-        </section>
-        <div className="bk-notch" aria-hidden="true" />
-        <AlertsCard />
-      </div>
-
-      {/* 2. Search + quick links */}
+      {/* NEW ORDER (as asked): the missing people come FIRST, at the top */}
+      {/* Search */}
       <label className="search-pill">
         <span className="icon-circle icon-circle-white"><Icon name="search" className="w-5 h-5" /></span>
         <input
@@ -130,36 +106,6 @@ export default function Home() {
           className="w-full bg-transparent outline-none text-[15px] text-on-surface placeholder:text-muted"
         />
       </label>
-      <QuickLinks />
-
-
-      {/* Emergency help: one tap to call, or find the nearest police / hospital */}
-      <section className="bk-sheet">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-lg font-semibold">{t('emergency.title')}</h3>
-          <span className="badge badge-red">24×7</span>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          {[
-            ['112', 'emergency.call112'],
-            ['1098', 'emergency.child'],
-            ['100', 'emergency.police'],
-            ['108', 'emergency.ambulance'],
-          ].map(([num, key]) => (
-            <a key={num} href={`tel:${num}`} data-haptic="strong" className="call-tile">
-              <span className="call-num">{num}</span>
-              <span className="call-label">{t(key)}</span>
-            </a>
-          ))}
-        </div>
-        <div className="grid grid-cols-2 gap-2 mt-2">
-          <a className="bk-btn bk-btn-ghost !text-[0.8rem]" target="_blank" rel="noreferrer"
-            href="https://www.google.com/maps/search/?api=1&query=police+station+near+me">🚓 {t('emergency.nearPolice')}</a>
-          <a className="bk-btn bk-btn-ghost !text-[0.8rem]" target="_blank" rel="noreferrer"
-            href="https://www.google.com/maps/search/?api=1&query=hospital+near+me">🏥 {t('emergency.nearHospital')}</a>
-        </div>
-      </section>
-
       {/* 4. Heading + filter chips */}
       <div className="flex items-center justify-between gap-2 mt-3 px-0.5">
         <h3 className="text-[1.25rem] font-semibold">{t('home.casesTitle')}</h3>
@@ -220,6 +166,62 @@ export default function Home() {
           )
         })}
       </div>
+
+      {/* Below the list: hero numbers + alerts, shortcuts, emergency numbers */}
+      <div className="bk-stack">
+        <section className="bk-panel !pt-6 overflow-hidden">
+          {/* decorative shapes: two glass rings in the corner */}
+          <span className="shape-ring w-40 h-40 -right-16 -top-20" aria-hidden="true" />
+          <span className="shape-ring shape-ring-red w-16 h-16 right-4 top-4" aria-hidden="true" />
+          <span className="badge badge-live mb-3"><span className="live-dot" />{t('badges.live')}</span>
+          <h2 className="text-[1.9rem] font-bold leading-[1.1] tracking-[-0.02em] text-white max-w-[90%]">
+            {t('home.heroTitle')}.
+          </h2>
+          <div className="grid grid-cols-2 gap-4 mt-6">
+            <div>
+              <p className="bk-label">{t('home.statMissing')}</p>
+              <p className="bk-num text-3xl mt-0.5">{loading ? '–' : cases.length}</p>
+            </div>
+            <div>
+              <p className="bk-label">{t('home.newToday')}</p>
+              <p className="bk-num text-3xl mt-0.5 text-tangerine">{loading ? '–' : newToday}</p>
+            </div>
+          </div>
+        </section>
+        <div className="bk-notch" aria-hidden="true" />
+        <AlertsCard />
+      </div>
+
+
+
+      <QuickLinks />
+
+      {/* Emergency help: one tap to call, or find the nearest police / hospital */}
+      <section className="bk-sheet">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-lg font-semibold">{t('emergency.title')}</h3>
+          <span className="badge badge-red">24×7</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            ['112', 'emergency.call112'],
+            ['1098', 'emergency.child'],
+            ['100', 'emergency.police'],
+            ['108', 'emergency.ambulance'],
+          ].map(([num, key]) => (
+            <a key={num} href={`tel:${num}`} data-haptic="strong" className="call-tile">
+              <span className="call-num">{num}</span>
+              <span className="call-label">{t(key)}</span>
+            </a>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 gap-2 mt-2">
+          <a className="bk-btn bk-btn-ghost !text-[0.8rem]" target="_blank" rel="noreferrer"
+            href="https://www.google.com/maps/search/?api=1&query=police+station+near+me">🚓 {t('emergency.nearPolice')}</a>
+          <a className="bk-btn bk-btn-ghost !text-[0.8rem]" target="_blank" rel="noreferrer"
+            href="https://www.google.com/maps/search/?api=1&query=hospital+near+me">🏥 {t('emergency.nearHospital')}</a>
+        </div>
+      </section>
 
       {/* 5. "Together" card: a heart in a helping hand */}
       <section className="bk-sheet mt-3 overflow-hidden">

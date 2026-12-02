@@ -18,8 +18,9 @@ import PhotoPicker from '../components/PhotoPicker'
 // Load the map code only when this page opens
 const LocationPicker = lazy(() => import('../components/LocationPicker.jsx'))
 
-export default function RegisterCase() {
-  const { user } = useAuth()
+// embedded = shown inside the Post Alert tab (then the page title is left out)
+export default function RegisterCase({ embedded = false }) {
+  const { user, role, refreshProfile } = useAuth()
   const navigate = useNavigate()
 
   // One state object holds all the text fields of the form
@@ -77,6 +78,18 @@ export default function RegisterCase() {
     setBusy(true)
     setError('')
 
+    // 0) A normal ("public") account becomes a family account first, because
+    //    only family / police / admin accounts may register a missing person.
+    if (role === 'public') {
+      const { error: roleError } = await supabase.from('profiles').update({ role: 'family' }).eq('id', user.id)
+      if (roleError) {
+        setError('Could not switch to a family account: ' + roleError.message)
+        setBusy(false)
+        return
+      }
+      await refreshProfile?.()
+    }
+
     // 1) Upload the photo into the user's own folder (the storage rules require this)
     const photoPath = `${user.id}/${randomId()}.jpg`
     const upload = await supabase.storage
@@ -121,7 +134,7 @@ export default function RegisterCase() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <h2 className="bk-liquid bk-title">Report a missing person</h2>
+      {!embedded && <h2 className="bk-liquid bk-title">Report a missing person</h2>}
 
       {/* ---- Photo ---- */}
       <section className="bk-sheet space-y-2">

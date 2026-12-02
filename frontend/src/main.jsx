@@ -126,8 +126,9 @@ const router = createBrowserRouter([
       { path: 'pets/new', element: loggedIn(<ReportPet />) }, // any logged-in user can report a lost pet
 
       // Families (police and admin may also register cases, e.g. walk-in reports)
-      { path: 'my-cases', element: loggedIn(<MyCases />, ['family', 'police', 'admin']) },
-      { path: 'my-cases/new', element: loggedIn(<RegisterCase />, ['family', 'police', 'admin']) },
+      // (any logged-in user: a normal account becomes a family account when it registers a case)
+      { path: 'my-cases', element: loggedIn(<MyCases />) },
+      { path: 'my-cases/new', element: loggedIn(<RegisterCase />) },
 
       // Police and admin
       { path: 'police', element: loggedIn(<PoliceDashboard />, ['police', 'admin']) },
