@@ -89,7 +89,8 @@ export default function Layout() {
       <header className="top-bar sticky top-0 z-20" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
         <div className="flex items-center justify-between gap-2 max-w-xl mx-auto px-4 pt-4 pb-3">
           <NavLink to="/" className="flex items-center gap-2 min-w-0" aria-label={t('app.title')}>
-            <span className="logo-tile"><Icon name="radar" className="w-[18px] h-[18px]" strokeWidth={2} /></span>
+            {/* the Lumen logo (public/logo.svg, under 1 KB) */}
+            <img src="/logo.svg" alt="" width="32" height="32" className="w-8 h-8 shrink-0" />
             <span key={pageTitle} className="icon-swap font-display text-[1.25rem] font-semibold leading-[26px] text-on-surface truncate">{pageTitle}</span>
           </NavLink>
           <div className="flex items-center gap-2 shrink-0">

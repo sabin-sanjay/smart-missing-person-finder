@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => ({
       injectRegister: false,
 
       // Extra files from the "public" folder to keep available offline.
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'logo.svg', 'apple-touch-icon.png'],
 
       // The "manifest" tells Android how to show the app once installed:
       // its name, icon, colour, and that it opens full-screen like a real app.
