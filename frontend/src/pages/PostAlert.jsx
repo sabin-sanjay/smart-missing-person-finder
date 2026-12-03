@@ -64,7 +64,7 @@ export default function PostAlert() {
       )}
 
       {/* Saw someone? */}
-      <article className="bk-sheet flex items-center gap-3 !bg-urgent-container !border-[#ffc9cc] mt-2">
+      <article className="bk-sheet flex items-center gap-3 !bg-urgent-container !border-[#ffc1c1] mt-2">
         <span className="icon-circle !bg-urgent !text-white"><Icon name="alert" className="w-5 h-5" strokeWidth={2} /></span>
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-sm font-semibold text-on-urgent-container">{t('post.sightingTitle')}</h3>

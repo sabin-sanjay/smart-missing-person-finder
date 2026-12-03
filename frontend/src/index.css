@@ -1,7 +1,7 @@
 /* index.css: the whole look of the app.
    Design: "Lookout" (from the user's Google Stitch design).
      - light, calm page (#F8FAFA) with white cards and thin grey outlines
-     - deep TEAL for the main colour (buttons, selected chips, menu)
+     - deep MAHOGANY red (#900c0c) for the main colour (buttons, selected chips, menu)
      - URGENT RED only for emergencies (sightings, "Urgent" badges, 112)
      - GREEN for "found"
      - fonts: Space Grotesk (headings), Instrument Sans (text), Space Mono (times, numbers)
@@ -13,16 +13,16 @@
 
 /* ---- Colour + font tokens (also usable as Tailwind classes: bg-primary, text-urgent...) ---- */
 @theme {
-  /* Lookout palette */
-  --color-primary: #00494f;            /* deep teal: main buttons, selected things */
+  /* Lookout layout + "mahogany" colour palette (50 #fff0f0 ... 950 #560000) */
+  --color-primary: #900c0c;            /* mahogany-900: main buttons, selected things */
   --color-on-primary: #ffffff;
-  --color-primary-container: #0f626a;  /* teal cards (hero panels) */
-  --color-on-primary-container: #96dbe4;
-  --color-secondary-container: #cce7eb;/* soft teal chips and icon circles */
-  --color-on-secondary-container: #2f4a4d;
-  --color-urgent: #be0037;             /* emergencies only */
-  --color-urgent-container: #ffedec;
-  --color-on-urgent-container: #68001a;
+  --color-primary-container: #ae0606;  /* mahogany-800: hero panels */
+  --color-on-primary-container: #ffc1c1;
+  --color-secondary-container: #ffdddd;/* mahogany-100: soft chips and icon circles */
+  --color-on-secondary-container: #560000;
+  --color-urgent: #d40101;             /* mahogany-700: emergencies only */
+  --color-urgent-container: #fff0f0;
+  --color-on-urgent-container: #560000;
   --color-found: #166534;
   --color-found-container: #dcfce7;
   --color-surface: #f8fafa;            /* the page */
@@ -36,16 +36,16 @@
   --color-outline-variant: #bec8ca;    /* thin borders */
 
   /* Names used by older code, pointed at the new palette */
-  --color-brand-50: #e6f3f4;  --color-brand-100: #cce7eb; --color-brand-500: #0f626a;
-  --color-brand-600: #00494f; --color-brand-700: #00494f; --color-brand-800: #003a3f;
-  --color-flame-50: #ffedec;  --color-flame-100: #ffdad9; --color-flame-500: #d4174a;
-  --color-flame-600: #be0037; --color-flame-700: #a3002f; --color-flame-800: #68001a;
+  --color-brand-50: #fff0f0;  --color-brand-100: #ffdddd; --color-brand-500: #ae0606;
+  --color-brand-600: #900c0c; --color-brand-700: #900c0c; --color-brand-800: #560000;
+  --color-flame-50: #fff0f0;  --color-flame-100: #ffdddd; --color-flame-500: #ff2727;
+  --color-flame-600: #d40101; --color-flame-700: #ae0606; --color-flame-800: #560000;
   --color-ink: #191c1d;
   --color-muted: #5b6567;      /* soft grey text (a little darker than Stitch's, for sunlight) */
   --color-paper: #f8fafa;
-  --color-olive: #0f626a;
-  --color-tangerine: #ffb3b6;  /* accent numbers on teal panels */
-  --color-sky-ink: #ffffff;    /* headlines on teal panels */
+  --color-olive: #ae0606;
+  --color-tangerine: #ffc1c1;  /* mahogany-200: accent numbers on red panels */
+  --color-sky-ink: #ffffff;    /* headlines on red panels */
 
   --font-display: "Space Grotesk Variable", "Instrument Sans Variable", system-ui, sans-serif;
   --font-sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Telugu", sans-serif;
@@ -105,7 +105,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     color: var(--color-on-surface);
   }
 
-  /* teal hero card (important panels). White text on teal. */
+  /* red hero card (important panels). White text on red. */
   .bk-panel {
     position: relative;
     isolation: isolate;
@@ -128,7 +128,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     padding: 4px 2px 0;
   }
   .bk-title .text-muted { color: var(--color-on-surface-variant); }
-  /* bk-liquid alone (without bk-title) = a teal card */
+  /* bk-liquid alone (without bk-title) = a red card */
   .bk-liquid:not(.bk-title) { background: var(--color-primary-container); color: #fff; border-radius: var(--r-card); }
 
   /* list rows ("Who is this?  >") */
@@ -165,12 +165,12 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     border: 1px solid transparent;
   }
   .bk-btn:disabled { opacity: 0.55; }
-  /* main action: teal */
+  /* main action: mahogany red */
   .bk-btn-orange, .bk-btn-ink, .bk-liquid-orange { background: var(--color-primary); color: var(--color-on-primary); }
-  .bk-btn-orange:hover, .bk-btn-ink:hover { background: #0a5a61; }
+  .bk-btn-orange:hover, .bk-btn-ink:hover { background: #ae0606; }
   /* emergency action: urgent red ("I saw them", "Sighting") */
   .bk-btn-urgent { background: var(--color-urgent); color: #fff; }
-  .bk-btn-urgent:hover { background: #a3002f; }
+  .bk-btn-urgent:hover { background: #ae0606; }
   /* secondary: white with outline */
   .bk-btn-ghost, .bk-btn-line {
     background: var(--color-surface-lowest);
@@ -178,7 +178,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     color: var(--color-on-surface);
   }
   .bk-btn-ghost:hover, .bk-btn-line:hover { background: var(--color-surface-low); }
-  /* on a teal panel, secondary buttons are see-through white */
+  /* on a red panel, secondary buttons are see-through white */
   .bk-panel :is(.bk-btn-ghost, .bk-btn-line) { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.45); color: #fff; }
   .bk-panel :is(.bk-btn-orange, .bk-btn-ink) { background: #fff; color: var(--color-primary); }
 
@@ -221,7 +221,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); }
   }
 
-  /* filter chips: white with outline; the chosen one is solid teal */
+  /* filter chips: white with outline; the chosen one is solid mahogany red */
   .lq-pill, .chip {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 8px 14px; min-height: 36px;
@@ -263,7 +263,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     transition: border-color var(--t-fast) ease-out, box-shadow var(--t-fast) ease-out;
   }
   .bk-input::placeholder { color: #7a8486; }
-  .bk-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(0 73 79 / 0.15); }
+  .bk-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(144 12 12 / 0.15); }
   .bk-panel .bk-input { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.35); color: #fff; }
 
   .search-pill {
@@ -274,7 +274,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     border: var(--border);
     box-shadow: var(--shadow-sm);
   }
-  .search-pill:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(0 73 79 / 0.12); }
+  .search-pill:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(144 12 12 / 0.12); }
 
   /* small grey label above a value, and numbers in Space Mono */
   .bk-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px; color: var(--color-on-surface-variant); }
@@ -349,9 +349,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
 }
 
 /* Old dark-theme text colours (text-white/60 etc.) on the new LIGHT cards:
-   turn them into normal grey text. On teal panels and coloured buttons they
+   turn them into normal grey text. On red panels and coloured buttons they
    stay white. (Plain CSS, so it wins over Tailwind's own classes.) */
-:is(.bk-sheet, .bk-row, .search-pill, main > div > div, main > div > section:not(.bk-panel)) :is([class*="text-white"]):not(:is(.bk-panel, .bk-panel *, .bk-btn-orange, .bk-btn-orange *, .bk-btn-ink, .bk-btn-ink *, .bk-btn-urgent, .bk-btn-urgent *, .bk-chip, .bk-chip *, .badge-red, .badge-red *, .call-tile:first-child *, [class*="bg-black"], [class*="bg-black"] *)) {
+:is(.bk-sheet, .bk-row, .search-pill, main > div > div, main > div > section:not(.bk-panel)) :is([class*="text-white"]):not(:is(.bk-panel, .bk-panel *, .bk-btn-orange, .bk-btn-orange *, .bk-btn-ink, .bk-btn-ink *, .bk-btn-urgent, .bk-btn-urgent *, .bk-chip, .bk-chip *, .badge-red, .badge-red *, .call-tile:first-child *, [class*="bg-black"], [class*="bg-black"] *, [class*="bg-primary"], [class*="bg-primary"] *, [class*="bg-urgent"], [class*="bg-urgent"] *)) {
   color: var(--color-on-surface-variant);
 }
 :is(.bk-sheet, .bk-row, .search-pill) :is([class*="placeholder:text-white"])::placeholder { color: #7a8486; }
@@ -432,7 +432,7 @@ html.high-contrast :is(.bk-btn-urgent, .bk-chip:not(.bk-chip-blue), .call-tile:f
 .lq-pill::before, .glass-pill::before, .chip::before { content: ""; position: absolute; inset: -6px; }
 
 /* the one action that matters most (alerts) gets a slow teal ring */
-@keyframes standout-ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(0 73 79 / 0); } 50% { box-shadow: 0 0 0 6px rgb(0 73 79 / 0.14); } }
+@keyframes standout-ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(144 12 12 / 0); } 50% { box-shadow: 0 0 0 6px rgb(144 12 12 / 0.14); } }
 .standout { animation: standout-ring 2.4s var(--ease-in-out) infinite; }
 
 /* loading: a moving bar at the top + grey placeholders */

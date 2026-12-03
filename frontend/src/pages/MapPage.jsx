@@ -33,8 +33,8 @@ import Icon from '../components/Icons'
 
 const INDIA_CENTER = { lat: 20.59, lng: 78.96 }
 const SIGHTING_COLORS = { new: '#f59e0b', confirmed: '#16a34a' }
-const TEAL = '#00494f'
-const URGENT = '#be0037'
+const TEAL = '#900c0c'
+const URGENT = '#d40101'
 const DAY = 24 * 60 * 60 * 1000
 
 // small line icons for the pins (same drawings as components/Icons.jsx)

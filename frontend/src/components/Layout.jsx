@@ -68,7 +68,7 @@ export default function Layout() {
     { to: '/post', label: t('nav.post'), icon: 'addCircle' },
   ]
 
-  // The name in the top bar, next to the teal radar tile (like "Live Map" in the design)
+  // The name in the top bar, next to the Lumen logo (like "Live Map" in the design)
   const pageTitle =
     pathname === '/' ? t('nav.browse')
     : pathname === '/map' ? t('home.liveMap')
@@ -83,7 +83,7 @@ export default function Layout() {
     <div className="min-h-dvh flex flex-col">
       <div className="lq-backdrop" aria-hidden="true" />
 
-      {/* Top bar (Lookout design): teal radar tile + the page name on the left;
+      {/* Top bar (Lookout design): Lumen logo + the page name on the left;
           round outlined buttons on the right: text size, language, account.
           "sticky top-0" keeps it on screen while you scroll. */}
       <header className="top-bar sticky top-0 z-20" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
@@ -145,7 +145,7 @@ export default function Layout() {
       </main>
 
       {/* Bottom menu (Lookout design): a white bar along the bottom edge with
-          3 tabs, icon + label. The open tab is teal with a filled icon. */}
+          3 tabs, icon + label. The open tab is mahogany red with a filled icon. */}
       <nav
         aria-label="Primary navigation"
         className="nav-bar fixed inset-x-0 bottom-0 z-30"
