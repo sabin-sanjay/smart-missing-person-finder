@@ -169,7 +169,7 @@ export async function listenForForegroundAlerts() {
     const d = payload.data || {}
     setup.registration.showNotification(d.title || 'Missing person alert', {
       body: d.body || '',
-      icon: '/pwa-192x192.png',
+      icon: '/seen-icon-192.png',
       image: d.image || undefined,
       tag: d.tag || undefined,
       data: { url: d.url || '/' },

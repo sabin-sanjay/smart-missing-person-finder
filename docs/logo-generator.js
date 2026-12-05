@@ -2,10 +2,10 @@
 // inside a scan frame; orange head, blue body), drawn as glossy glass drops on white.
 //
 // Makes every logo file the app needs and copies them into frontend/public:
-//   logo.svg / favicon.svg   small, light version (no faint background dots)
-//   pwa-512 / pwa-192        home-screen icon, rounded white tile
-//   pwa-maskable-512         Android icon (artwork shrunk so the round crop never cuts it)
-//   apple-touch-icon         iPhone icon (square; iOS rounds the corners itself)
+//   seen-logo.svg / seen-favicon.svg small, light version (no faint background dots)
+//   seen-icon-512 / -192     home-screen icon, rounded white tile
+//   seen-icon-maskable-512   Android icon (artwork shrunk so the round crop never cuts it)
+//   seen-apple-touch-icon    iPhone icon (square; iOS rounds the corners itself)
 //   docs/seen-logo-1024.png  big copy for posters, slides, etc.
 // (The 4K version is made by docs/seen-logo-crystal-generator.js)
 //
@@ -82,13 +82,13 @@ function svg({ beads = true, round = true, scale = 1 }) {
 }
 
 const files = {
-  'logo.svg': svg({ beads: false, scale: 1.08 }),      // top bar + favicon: bigger, no faint beads
+  'seen-logo.svg': svg({ beads: false, scale: 1.08 }),      // top bar + favicon: bigger, no faint beads
   'icon.svg': svg({}),                                  // home-screen icon
   'square.svg': svg({ round: false }),                  // iPhone
   'maskable.svg': svg({ round: false, scale: 0.8 }),    // Android round crop
 }
-fs.writeFileSync(path.join(PUBLIC, 'logo.svg'), files['logo.svg'])
-fs.writeFileSync(path.join(PUBLIC, 'favicon.svg'), files['logo.svg'])
+fs.writeFileSync(path.join(PUBLIC, 'seen-logo.svg'), files['seen-logo.svg'])
+fs.writeFileSync(path.join(PUBLIC, 'seen-favicon.svg'), files['seen-logo.svg'])
 
 ;(async () => {
   const b = await chromium.launch({ channel: 'msedge' })
@@ -100,17 +100,17 @@ fs.writeFileSync(path.join(PUBLIC, 'favicon.svg'), files['logo.svg'])
     await p.waitForTimeout(150)
     await p.screenshot({ path: out, omitBackground: true })
   }
-  await png('icon.svg', 512, path.join(PUBLIC, 'pwa-512x512.png'))
-  await png('icon.svg', 192, path.join(PUBLIC, 'pwa-192x192.png'))
-  await png('maskable.svg', 512, path.join(PUBLIC, 'pwa-maskable-512x512.png'))
-  await png('square.svg', 180, path.join(PUBLIC, 'apple-touch-icon.png'))
+  await png('icon.svg', 512, path.join(PUBLIC, 'seen-icon-512.png'))
+  await png('icon.svg', 192, path.join(PUBLIC, 'seen-icon-192.png'))
+  await png('maskable.svg', 512, path.join(PUBLIC, 'seen-icon-maskable-512.png'))
+  await png('square.svg', 180, path.join(PUBLIC, 'seen-apple-touch-icon.png'))
   await png('icon.svg', 1024, path.join(DOCS, 'seen-logo-1024.png'))
   // preview sheet: icon sizes, Android round crop, top bar
   await p.setViewportSize({ width: 900, height: 300 })
   await p.setContent(`<body style="margin:0;padding:30px;background:#eee;display:flex;gap:26px;align-items:center">
-    <img src="${uri('icon.svg')}" width="230"><img src="${uri('icon.svg')}" width="96"><img src="${uri('logo.svg')}" width="48"><img src="${uri('logo.svg')}" width="24">
+    <img src="${uri('icon.svg')}" width="230"><img src="${uri('icon.svg')}" width="96"><img src="${uri('seen-logo.svg')}" width="48"><img src="${uri('seen-logo.svg')}" width="24">
     <img src="${uri('maskable.svg')}" width="150" style="border-radius:50%">
-    <div style="display:flex;align-items:center;gap:8px;background:#5F0502;padding:10px 14px;border-radius:14px"><img src="${uri('logo.svg')}" width="32"><span style="font:600 20px sans-serif;color:#fff">Browse</span></div></body>`)
+    <div style="display:flex;align-items:center;gap:8px;background:#5F0502;padding:10px 14px;border-radius:14px"><img src="${uri('seen-logo.svg')}" width="32"><span style="font:600 20px sans-serif;color:#fff">Browse</span></div></body>`)
   await p.waitForTimeout(300)
   await p.screenshot({ path: process.argv[2] || 'logo-preview.png' })
   await b.close()

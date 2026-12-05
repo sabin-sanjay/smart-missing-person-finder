@@ -43,7 +43,7 @@ export default {
       : `Last seen${c.last_seen_address ? ` near ${c.last_seen_address}` : ''}. Have you seen this person? Tap to report a sighting on Seen.`
     const image = c.photo_path
       ? `${env.SUPABASE_URL}/storage/v1/object/public/case-photos/${c.photo_path}`
-      : `${url.origin}/pwa-512x512.png`
+      : `${url.origin}/seen-icon-512.png`
 
     const tags = [
       ['og:type', 'website'], ['og:site_name', 'Seen'], ['og:url', url.href],

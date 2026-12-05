@@ -101,6 +101,11 @@ export default function Login() {
 
   return (
     <div className="bk-sheet space-y-4">
+      {/* the Seen logo + name at the top of the login card */}
+      <div className="flex flex-col items-center gap-1 pt-1">
+        <img src="/seen-logo.svg" alt="Seen" width="72" height="72" className="w-[72px] h-[72px] rounded-[18px] shadow-sm" />
+        <span className="font-display text-lg font-bold">Seen</span>
+      </div>
       <h2 className="bk-liquid bk-title">
         {mode === 'signin' ? 'Log in' : mode === 'signup' ? 'Create account' : 'Reset your password'}
       </h2>

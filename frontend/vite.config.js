@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => ({
       injectRegister: false,
 
       // Extra files from the "public" folder to keep available offline.
-      includeAssets: ['favicon.svg', 'logo.svg', 'apple-touch-icon.png'],
+      includeAssets: ['seen-favicon.svg', 'seen-logo.svg', 'seen-apple-touch-icon.png'],
 
       // The "manifest" tells Android how to show the app once installed:
       // its name, icon, colour, and that it opens full-screen like a real app.
@@ -40,9 +40,9 @@ export default defineConfig(({ mode }) => ({
         orientation: 'portrait',
         start_url: '/',
         icons: [
-          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }, // artwork shrunk so Android's circle crop never cuts it
+          { src: 'seen-icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'seen-icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'seen-icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }, // artwork shrunk so Android's circle crop never cuts it
         ],
       },
 
@@ -55,8 +55,8 @@ export default defineConfig(({ mode }) => ({
           '**/firebase-messaging-sw.js',
           // The big 512px app icon (~100 KB) is only needed when installing the app,
           // and the phone fetches it itself then. No need to pre-download it.
-          '**/pwa-512x512.png',
-          '**/pwa-maskable-512x512.png',
+          '**/seen-icon-512.png',
+          '**/seen-icon-maskable-512.png',
           // Big extras only police use (PDF maker and its helpers, about 600 KB).
           // Not downloaded in advance; fetched the first time someone makes a PDF.
           '**/jspdf*.js',

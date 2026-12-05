@@ -35,8 +35,8 @@ messaging.onBackgroundMessage((payload) => {
   const d = payload.data || {}
   self.registration.showNotification(d.title || 'Seen: missing person alert', {
     body: d.body || '',
-    icon: '/pwa-192x192.png',
-    badge: '/pwa-192x192.png',
+    icon: '/seen-icon-192.png',
+    badge: '/seen-icon-192.png',
     image: d.image || undefined,   // the missing person's photo (shown on Android)
     tag: d.tag || undefined,       // replaces an older alert for the same case
     renotify: true,
