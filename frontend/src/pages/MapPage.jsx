@@ -33,8 +33,8 @@ import Icon from '../components/Icons'
 
 const INDIA_CENTER = { lat: 20.59, lng: 78.96 }
 const SIGHTING_COLORS = { new: '#f59e0b', confirmed: '#16a34a' }
-const TEAL = '#900c0c'
-const URGENT = '#d40101'
+const PIN_RED = '#9d0208'
+const URGENT = '#e85d04'
 const DAY = 24 * 60 * 60 * 1000
 
 // small line icons for the pins (same drawings as components/Icons.jsx)
@@ -67,7 +67,7 @@ function pinElement(c, selected) {
   const dot = document.createElement('div')
   dot.style.cssText =
     `width:${size}px;height:${size}px;border-radius:50%;display:flex;align-items:center;justify-content:center;` +
-    `background:${isUrgent(c) ? URGENT : TEAL};color:#fff;border:2px solid #fff;` +
+    `background:${isUrgent(c) ? URGENT : PIN_RED};color:#fff;border:2px solid #fff;` +
     `box-shadow:0 2px 6px rgba(16,20,20,.25);transition:transform 120ms ease-out`
   dot.innerHTML =
     `<svg viewBox="0 0 24 24" width="${selected ? 22 : 18}" height="${selected ? 22 : 18}" fill="none" stroke="currentColor" ` +
@@ -96,7 +96,7 @@ function sightingPopup(s, onOpen) {
   const a = document.createElement('a')
   a.href = '#'
   a.textContent = 'Open case →'
-  a.style.cssText = `display:block;margin-top:6px;color:${TEAL};font-weight:600`
+  a.style.cssText = `display:block;margin-top:6px;color:${PIN_RED};font-weight:600`
   a.addEventListener('click', (e) => { e.preventDefault(); onOpen() })
   div.appendChild(a)
   return div
@@ -154,7 +154,7 @@ function GoogleLiveMap({ cases, sightings, showSightings, selectedId, onSelect, 
     shapes.current = []
     cases.forEach((c) => {
       const position = { lat: c.last_seen_lat, lng: c.last_seen_lng }
-      const color = isUrgent(c) ? URGENT : TEAL
+      const color = isUrgent(c) ? URGENT : PIN_RED
       const circle = new maps.Circle({
         map, center: position, radius: c.alert_radius_km * 1000,
         strokeColor: color, strokeOpacity: 0.35, strokeWeight: 1, fillColor: color, fillOpacity: 0.06, clickable: false,
@@ -238,7 +238,7 @@ function FreeLiveMap({ cases, sightings, showSightings, selectedId, onSelect, lo
     layer.clearLayers()
     cases.forEach((c) => {
       const point = [c.last_seen_lat, c.last_seen_lng]
-      const color = isUrgent(c) ? URGENT : TEAL
+      const color = isUrgent(c) ? URGENT : PIN_RED
       L.circle(point, { radius: c.alert_radius_km * 1000, color, opacity: 0.35, weight: 1, dashArray: '5 5', fillOpacity: 0.06, interactive: false }).addTo(layer)
       const selected = c.id === selectedId
       L.marker(point, {
@@ -386,7 +386,7 @@ export default function MapPage() {
       {/* Legend (+ police sightings switch) */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 meta">
         <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: URGENT }} />{t('home.urgent')}</span>
-        <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: TEAL }} />{t('home.missingLabel')}</span>
+        <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: PIN_RED }} />{t('home.missingLabel')}</span>
         <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full inline-block bg-blue-600" />You</span>
         {isStaff && (
           <label className="flex items-center gap-1">

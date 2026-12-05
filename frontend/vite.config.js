@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => ({
         name: 'Lumen: Missing Person Finder',
         short_name: 'Lumen',
         description: 'Help find missing people near you with alerts, sightings and a live map.',
-        theme_color: '#f8fafa',
+        theme_color: '#03071e',
         background_color: '#f8fafa',
         display: 'standalone',
         orientation: 'portrait',

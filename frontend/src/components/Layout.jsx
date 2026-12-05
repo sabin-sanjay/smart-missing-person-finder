@@ -145,7 +145,7 @@ export default function Layout() {
       </main>
 
       {/* Bottom menu (Lookout design): a white bar along the bottom edge with
-          3 tabs, icon + label. The open tab is mahogany red with a filled icon. */}
+          3 tabs, icon + label. The open tab is red with a filled icon. */}
       <nav
         aria-label="Primary navigation"
         className="nav-bar fixed inset-x-0 bottom-0 z-30"

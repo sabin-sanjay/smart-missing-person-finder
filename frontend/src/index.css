@@ -1,7 +1,7 @@
 /* index.css: the whole look of the app.
    Design: "Lookout" (from the user's Google Stitch design).
      - light, calm page (#F8FAFA) with white cards and thin grey outlines
-     - deep MAHOGANY red (#900c0c) for the main colour (buttons, selected chips, menu)
+     - fire RED (#d00000) for the main colour (buttons, selected chips, menu)
      - URGENT RED only for emergencies (sightings, "Urgent" badges, 112)
      - GREEN for "found"
      - fonts: Space Grotesk (headings), Instrument Sans (text), Space Mono (times, numbers)
@@ -13,16 +13,16 @@
 
 /* ---- Colour + font tokens (also usable as Tailwind classes: bg-primary, text-urgent...) ---- */
 @theme {
-  /* Lookout layout + "mahogany" colour palette (50 #fff0f0 ... 950 #560000) */
-  --color-primary: #900c0c;            /* mahogany-900: main buttons, selected things */
+  /* Lookout layout + "fire" colour palette (coolors: 03071e 370617 6a040f 9d0208 d00000 dc2f02 e85d04 f48c06 faa307 ffba08) */
+  --color-primary: #d00000;            /* fire red: main buttons, selected things */
   --color-on-primary: #ffffff;
-  --color-primary-container: #ae0606;  /* mahogany-800: hero panels */
-  --color-on-primary-container: #ffc1c1;
-  --color-secondary-container: #ffdddd;/* mahogany-100: soft chips and icon circles */
-  --color-on-secondary-container: #560000;
-  --color-urgent: #d40101;             /* mahogany-700: emergencies only */
-  --color-urgent-container: #fff0f0;
-  --color-on-urgent-container: #560000;
+  --color-primary-container: #9d0208;  /* dark red: hero panels */
+  --color-on-primary-container: #ffba08;
+  --color-secondary-container: #ffba08;/* soft red tint: chips and icon circles */
+  --color-on-secondary-container: #03071e;
+  --color-urgent: #dc2f02;             /* red-orange: emergencies only */
+  --color-urgent-container: #fff3d6;
+  --color-on-urgent-container: #370617;
   --color-found: #166534;
   --color-found-container: #dcfce7;
   --color-surface: #f8fafa;            /* the page */
@@ -30,21 +30,21 @@
   --color-surface-low: #f2f4f4;
   --color-surface-container: #eceeee;
   --color-surface-high: #e6e8e9;
-  --color-on-surface: #191c1d;         /* main text */
-  --color-on-surface-variant: #3f484a; /* secondary text */
+  --color-on-surface: #03071e;         /* main text */
+  --color-on-surface-variant: #370617; /* secondary text */
   --color-outline: #6f797a;
   --color-outline-variant: #bec8ca;    /* thin borders */
 
   /* Names used by older code, pointed at the new palette */
-  --color-brand-50: #fff0f0;  --color-brand-100: #ffdddd; --color-brand-500: #ae0606;
-  --color-brand-600: #900c0c; --color-brand-700: #900c0c; --color-brand-800: #560000;
-  --color-flame-50: #fff0f0;  --color-flame-100: #ffdddd; --color-flame-500: #ff2727;
-  --color-flame-600: #d40101; --color-flame-700: #ae0606; --color-flame-800: #560000;
-  --color-ink: #191c1d;
+  --color-brand-50: #fff1ee;  --color-brand-100: #ffba08; --color-brand-500: #9d0208;
+  --color-brand-600: #d00000; --color-brand-700: #d00000; --color-brand-800: #6a040f;
+  --color-flame-50: #fff1e8;  --color-flame-100: #ffe3dc; --color-flame-500: #e85d04;
+  --color-flame-600: #dc2f02; --color-flame-700: #9d0208; --color-flame-800: #370617;
+  --color-ink: #03071e;
   --color-muted: #5b6567;      /* soft grey text (a little darker than Stitch's, for sunlight) */
   --color-paper: #f8fafa;
-  --color-olive: #ae0606;
-  --color-tangerine: #ffc1c1;  /* mahogany-200: accent numbers on red panels */
+  --color-olive: #9d0208;
+  --color-tangerine: #ffba08;  /* gold: accent numbers on red panels */
   --color-sky-ink: #ffffff;    /* headlines on red panels */
 
   --font-display: "Space Grotesk Variable", "Instrument Sans Variable", system-ui, sans-serif;
@@ -165,12 +165,12 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     border: 1px solid transparent;
   }
   .bk-btn:disabled { opacity: 0.55; }
-  /* main action: mahogany red */
+  /* main action: red */
   .bk-btn-orange, .bk-btn-ink, .bk-liquid-orange { background: var(--color-primary); color: var(--color-on-primary); }
-  .bk-btn-orange:hover, .bk-btn-ink:hover { background: #ae0606; }
+  .bk-btn-orange:hover, .bk-btn-ink:hover { background: #9d0208; }
   /* emergency action: urgent red ("I saw them", "Sighting") */
   .bk-btn-urgent { background: var(--color-urgent); color: #fff; }
-  .bk-btn-urgent:hover { background: #ae0606; }
+  .bk-btn-urgent:hover { background: #e85d04; }
   /* secondary: white with outline */
   .bk-btn-ghost, .bk-btn-line {
     background: var(--color-surface-lowest);
@@ -214,14 +214,14 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
   .bk-panel .badge-white { background: #fff; color: var(--color-primary); }
   .bk-panel .badge-red { background: var(--color-urgent); border-color: transparent; }
   .bk-panel .badge-live { background: rgb(255 255 255 / 0.14); color: #fff; }
-  .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #22c55e; animation: live-pulse 1.6s ease-out infinite; }
+  .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #ffba08; animation: live-pulse 1.6s ease-out infinite; }
   @keyframes live-pulse {
     0% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6); }
     70% { box-shadow: 0 0 0 6px rgb(34 197 94 / 0); }
     100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); }
   }
 
-  /* filter chips: white with outline; the chosen one is solid mahogany red */
+  /* filter chips: white with outline; the chosen one is solid red */
   .lq-pill, .chip {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 8px 14px; min-height: 36px;
@@ -263,7 +263,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     transition: border-color var(--t-fast) ease-out, box-shadow var(--t-fast) ease-out;
   }
   .bk-input::placeholder { color: #7a8486; }
-  .bk-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(144 12 12 / 0.15); }
+  .bk-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(208 0 0 / 0.15); }
   .bk-panel .bk-input { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.35); color: #fff; }
 
   .search-pill {
@@ -274,7 +274,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     border: var(--border);
     box-shadow: var(--shadow-sm);
   }
-  .search-pill:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(144 12 12 / 0.12); }
+  .search-pill:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(208 0 0 / 0.12); }
 
   /* small grey label above a value, and numbers in Space Mono */
   .bk-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px; color: var(--color-on-surface-variant); }
@@ -432,7 +432,7 @@ html.high-contrast :is(.bk-btn-urgent, .bk-chip:not(.bk-chip-blue), .call-tile:f
 .lq-pill::before, .glass-pill::before, .chip::before { content: ""; position: absolute; inset: -6px; }
 
 /* the one action that matters most (alerts) gets a slow teal ring */
-@keyframes standout-ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(144 12 12 / 0); } 50% { box-shadow: 0 0 0 6px rgb(144 12 12 / 0.14); } }
+@keyframes standout-ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(208 0 0 / 0); } 50% { box-shadow: 0 0 0 6px rgb(208 0 0 / 0.14); } }
 .standout { animation: standout-ring 2.4s var(--ease-in-out) infinite; }
 
 /* loading: a moving bar at the top + grey placeholders */
@@ -498,3 +498,26 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
   .nav-item svg, .live-dot { animation: none !important; }
   .celebrate-check circle, .celebrate-check path { stroke-dashoffset: 0; }
 }
+
+/* =====================================================================
+   "FIERY RED SUNSET" PALETTE, every colour has one job:
+     #03071e navy        top bar, bottom menu, main text
+     #370617 / #6a040f / #9d0208   dark-to-red gradient of the big cards
+     #d00000 red         main buttons, selected chips, line under the top bar
+     #dc2f02 red-orange  urgent badges + Sighting button
+     #e85d04 orange      urgent map pins, Sighting hover
+     #f48c06 / #faa307   logo waves, accents
+     #ffba08 gold        open menu tab, "Missing" badges, icon circles, live dot
+   ===================================================================== */
+.top-bar { background: #03071e; border-bottom: 3px solid #d00000; }
+.top-bar .text-on-surface { color: #fff; }
+.top-bar .round-btn { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.28); color: #fff; box-shadow: none; }
+.top-bar .round-btn:hover { background: rgb(255 255 255 / 0.16); }
+.top-bar .round-btn[aria-current="page"] { background: #d00000; border-color: #d00000; }
+.nav-bar { background: #03071e; border-top: 3px solid #d00000; }
+.nav-item { color: rgb(255 255 255 / 0.7); }
+.nav-item:hover { color: #fff; }
+.nav-item[aria-current="page"] { color: #ffba08; }
+.bk-panel { background: linear-gradient(160deg, #370617 0%, #6a040f 55%, #9d0208 100%); }
+.bk-notch + .bk-panel { background: linear-gradient(160deg, #9d0208 0%, #d00000 100%); } /* the alerts card under it */
+.icon-circle:not(.icon-circle-white) { color: #6a040f; }
