@@ -45,8 +45,20 @@ function rounded(ctx, x, y, w, h, r) {
   ctx.roundRect(x, y, w, h, r)
 }
 
+// load a picture (the Seen logo) so it can be drawn on the card
+function loadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => resolve(null) // no logo? the card still works
+    img.src = src
+  })
+}
+
 /**
  * Draw the card (ID-card shape, 1012 x 638) as a PNG picture to print or save.
+ * Same colours as the app: the maroon -> red -> peach gradient of the Browse
+ * header, near-black buttons, white tiles, Space Grotesk headings.
  * words = translated texts { title, scan, call, emergency }
  */
 export async function drawCard(card, words) {
@@ -55,75 +67,98 @@ export async function drawCard(card, words) {
   canvas.width = W
   canvas.height = H
   const ctx = canvas.getContext('2d')
-  const SANS = '"Figtree Variable", system-ui, "Noto Sans Tamil", "Noto Sans Devanagari", sans-serif'
-  await document.fonts.load(`600 40px ${SANS}`).catch(() => {})
+  const LANG = '"Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Malayalam", "Noto Sans Telugu", system-ui, sans-serif'
+  const HEAD = `"Space Grotesk Variable", "Instrument Sans Variable", ${LANG}`
+  const SANS = `"Instrument Sans Variable", ${LANG}`
+  const MONO = `"Space Mono", ui-monospace, monospace`
+  await Promise.all([
+    document.fonts.load(`700 40px ${HEAD}`), document.fonts.load(`500 26px ${SANS}`), document.fonts.load(`700 40px ${MONO}`),
+  ]).catch(() => {})
+  const logo = await loadImage('/seen-logo.svg')
 
-  // black card with a red glow
+  // ---- card background: the app's warm gradient (same as the Browse header) ----
   rounded(ctx, 0, 0, W, H, 44)
   ctx.save()
   ctx.clip()
-  ctx.fillStyle = '#121012'
+  const bg = ctx.createLinearGradient(0, 0, W * 0.55, H * 1.25)
+  bg.addColorStop(0, '#5f0502')
+  bg.addColorStop(0.45, '#b72e0d')
+  bg.addColorStop(0.8, '#db9163')
+  bg.addColorStop(1, '#d7b29c')
+  ctx.fillStyle = bg
   ctx.fillRect(0, 0, W, H)
-  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.75)
-  glow.addColorStop(0, 'rgba(210,22,30,0.85)')
-  glow.addColorStop(1, 'rgba(210,22,30,0)')
-  ctx.fillStyle = glow
+  // soft light in the top-right corner (like the app's glossy panels)
+  const shine = ctx.createRadialGradient(W, 0, 0, W, 0, W * 0.6)
+  shine.addColorStop(0, 'rgba(255,225,207,0.35)')
+  shine.addColorStop(1, 'rgba(255,225,207,0)')
+  ctx.fillStyle = shine
   ctx.fillRect(0, 0, W, H)
   ctx.restore()
 
-  // title strip
+  // ---- top: Seen logo + card title ----
+  if (logo) {
+    ctx.save()
+    rounded(ctx, 56, 44, 76, 76, 20)
+    ctx.clip()
+    ctx.drawImage(logo, 56, 44, 76, 76)
+    ctx.restore()
+  }
+  const tx = logo ? 152 : 56
   ctx.fillStyle = '#ffffff'
-  ctx.font = `700 30px ${SANS}`
-  ctx.fillText(words.title.toUpperCase(), 56, 84)
-  ctx.font = `400 26px ${SANS}`
-  ctx.fillStyle = 'rgba(255,255,255,0.75)'
-  ctx.fillText('Seen', 56, 120)
+  ctx.font = `700 30px ${HEAD}`
+  ctx.fillText(words.title.toUpperCase(), tx, 78, 420)
+  ctx.font = `500 24px ${SANS}`
+  ctx.fillStyle = '#ffe1cf'
+  ctx.fillText('Seen', tx, 110)
 
-  // name
+  // ---- name ----
   ctx.fillStyle = '#ffffff'
-  ctx.font = `600 64px ${SANS}`
-  ctx.fillText(card.name + (card.age ? `, ${card.age}` : ''), 56, 230, 520)
+  ctx.font = `700 62px ${HEAD}`
+  ctx.fillText(card.name + (card.age ? `, ${card.age}` : ''), 56, 222, 520)
 
-  // family phone (readable even without scanning)
-  ctx.font = `400 26px ${SANS}`
-  ctx.fillStyle = 'rgba(255,255,255,0.75)'
-  ctx.fillText(words.call + (card.guardian ? ` (${card.guardian})` : ''), 56, 300, 520)
-  ctx.font = `600 50px ${SANS}`
+  // ---- family phone (readable even without scanning) ----
+  ctx.font = `500 26px ${SANS}`
+  ctx.fillStyle = '#ffe1cf'
+  ctx.fillText(words.call + (card.guardian ? ` (${card.guardian})` : ''), 56, 292, 520)
+  ctx.font = `700 46px ${MONO}`
   ctx.fillStyle = '#ffffff'
-  ctx.fillText(card.phone, 56, 360, 520)
+  ctx.fillText(card.phone, 56, 352, 520)
   if (card.phone2) {
-    ctx.font = `500 34px ${SANS}`
-    ctx.fillText(card.phone2, 56, 410, 520)
+    ctx.font = `700 32px ${MONO}`
+    ctx.fillText(card.phone2, 56, 402, 520)
   }
 
-  // emergency line
+  // ---- emergency line: near-black pill, like the app's main buttons ----
   rounded(ctx, 56, 500, 300, 70, 35)
-  const red = ctx.createLinearGradient(0, 500, 0, 570)
-  red.addColorStop(0, '#f0262e')
-  red.addColorStop(1, '#b30c14')
-  ctx.fillStyle = red
+  ctx.fillStyle = '#170807'
   ctx.fill()
   ctx.fillStyle = '#ffffff'
-  ctx.font = `700 30px ${SANS}`
+  ctx.font = `700 30px ${HEAD}`
   ctx.textAlign = 'center'
-  ctx.fillText(words.emergency, 206, 546)
+  ctx.fillText(words.emergency, 206, 546, 270)
   ctx.textAlign = 'left'
 
-  // QR code on a white tile
+  // ---- QR code on a white tile (dark squares in the app's near-black) ----
   const qr = encode(cardLink(card), { ecc: 'M', border: 2 })
-  const box = 340, x = W - box - 56, y = 150
+  const box = 340, x = W - box - 56, y = 140
   ctx.fillStyle = '#ffffff'
   rounded(ctx, x - 14, y - 14, box + 28, box + 28, 28)
   ctx.fill()
   const cell = box / qr.size
-  ctx.fillStyle = '#121012'
+  ctx.fillStyle = '#170807'
   qr.data.forEach((row, r) => row.forEach((on, c) => {
     if (on) ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell))
   }))
-  ctx.fillStyle = 'rgba(255,255,255,0.85)'
-  ctx.font = `500 24px ${SANS}`
+  // "Scan me" label in a cream pill under the QR
+  ctx.font = `600 24px ${SANS}`
+  const label = words.scan
+  const lw = Math.min(box + 28, ctx.measureText(label).width + 48)
+  rounded(ctx, x + box / 2 - lw / 2, y + box + 30, lw, 50, 25)
+  ctx.fillStyle = '#f3e4da'
+  ctx.fill()
+  ctx.fillStyle = '#5f0502'
   ctx.textAlign = 'center'
-  ctx.fillText(words.scan, x + box / 2, y + box + 60, box + 40)
+  ctx.fillText(label, x + box / 2, y + box + 64, lw - 24)
   ctx.textAlign = 'left'
 
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))

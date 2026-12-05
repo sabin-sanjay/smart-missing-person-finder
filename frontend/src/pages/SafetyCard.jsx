@@ -38,7 +38,7 @@ export default function SafetyCard() {
   return (
     <div className="space-y-4">
       <h2 className="bk-liquid bk-title">{t('safety.title')}</h2>
-      <p className="text-sm text-white/75 px-1">{t('safety.intro')}</p>
+      <p className="text-sm text-on-surface-variant px-1">{t('safety.intro')}</p>
 
       <form onSubmit={make} className="bk-sheet space-y-3">
         <input className="bk-input" placeholder={t('safety.name')} value={card.name} onChange={set('name')} maxLength={40} />
@@ -49,12 +49,12 @@ export default function SafetyCard() {
         <textarea className="bk-input" rows="2" placeholder={t('safety.note')} value={card.note} onChange={set('note')} maxLength={160} />
         {error && <p className="text-red-600 text-sm">{error}</p>}
         <button type="submit" disabled={busy} className="w-full bk-btn bk-btn-orange !py-4">{t('safety.make')}</button>
-        <p className="text-xs text-white/60">🔒 {t('safety.privacy')}</p>
+        <p className="text-xs text-on-surface-variant">🔒 {t('safety.privacy')}</p>
       </form>
 
       {image && (
         <section className="space-y-3">
-          <img src={image} alt={t('safety.cardTitle')} className="w-full rounded-[1.4rem] border border-white/20" />
+          <img src={image} alt={t('safety.cardTitle')} className="w-full rounded-[1.4rem] border border-outline-variant" />
           <div className="grid grid-cols-2 gap-2">
             <a href={image} download={`safety-card-${card.name || 'seen'}.png`} className="bk-btn bk-btn-orange">{t('safety.download')}</a>
             <button type="button" onClick={print} className="bk-btn bk-btn-ghost">{t('safety.print')}</button>

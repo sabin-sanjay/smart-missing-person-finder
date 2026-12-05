@@ -34,7 +34,7 @@ export default function Sos() {
       )}
       <a href="tel:112" className="bk-btn bk-btn-ghost w-full !py-4">🆘 {t('sos.call112')}</a>
       <Link to="/found-someone" className="bk-btn bk-btn-ghost w-full !py-4">🧍 {t('sos.registerFound')}</Link>
-      <p className="text-xs text-white/60 text-center px-4">{t('sos.stay')}</p>
+      <p className="text-xs text-on-surface-variant text-center px-4">{t('sos.stay')}</p>
     </div>
   )
 }
