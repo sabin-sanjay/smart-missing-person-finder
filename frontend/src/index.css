@@ -13,38 +13,38 @@
 
 /* ---- Colour + font tokens (also usable as Tailwind classes: bg-primary, text-urgent...) ---- */
 @theme {
-  /* Lookout layout + "fire" colour palette (coolors: 03071e 370617 6a040f 9d0208 d00000 dc2f02 e85d04 f48c06 faa307 ffba08) */
-  --color-primary: #d00000;            /* fire red: main buttons, selected things */
+  /* Colours from the Nixtio "Finance Management" Dribbble design: #170807 #5F0502 #B72E0D #DB9163 #D7B29C #F8F8F8 #767676 #4F4B30 */
+  --color-primary: #170807;            /* fire red: main buttons, selected things */
   --color-on-primary: #ffffff;
-  --color-primary-container: #9d0208;  /* dark red: hero panels */
-  --color-on-primary-container: #ffba08;
-  --color-secondary-container: #ffba08;/* soft red tint: chips and icon circles */
-  --color-on-secondary-container: #03071e;
-  --color-urgent: #dc2f02;             /* red-orange: emergencies only */
-  --color-urgent-container: #fff3d6;
-  --color-on-urgent-container: #370617;
+  --color-primary-container: #b72e0d;  /* dark red: hero panels */
+  --color-on-primary-container: #d7b29c;
+  --color-secondary-container: #f3e4da;/* soft red tint: chips and icon circles */
+  --color-on-secondary-container: #5f0502;
+  --color-urgent: #b72e0d;             /* red-orange: emergencies only */
+  --color-urgent-container: #fbefe9;
+  --color-on-urgent-container: #5f0502;
   --color-found: #166534;
   --color-found-container: #dcfce7;
-  --color-surface: #f8fafa;            /* the page */
-  --color-surface-lowest: #ffffff;     /* cards */
-  --color-surface-low: #f2f4f4;
-  --color-surface-container: #eceeee;
-  --color-surface-high: #e6e8e9;
-  --color-on-surface: #03071e;         /* main text */
-  --color-on-surface-variant: #370617; /* secondary text */
-  --color-outline: #6f797a;
-  --color-outline-variant: #bec8ca;    /* thin borders */
+  --color-surface: #ffffff;            /* the page */
+  --color-surface-lowest: #f8f8f8;     /* cards */
+  --color-surface-low: #f1f1f1;
+  --color-surface-container: #ececec;
+  --color-surface-high: #e6e6e6;
+  --color-on-surface: #170807;         /* main text */
+  --color-on-surface-variant: #767676; /* secondary text */
+  --color-outline: #767676;
+  --color-outline-variant: #ececec;    /* thin borders */
 
   /* Names used by older code, pointed at the new palette */
-  --color-brand-50: #fff1ee;  --color-brand-100: #ffba08; --color-brand-500: #9d0208;
-  --color-brand-600: #d00000; --color-brand-700: #d00000; --color-brand-800: #6a040f;
-  --color-flame-50: #fff1e8;  --color-flame-100: #ffe3dc; --color-flame-500: #e85d04;
-  --color-flame-600: #dc2f02; --color-flame-700: #9d0208; --color-flame-800: #370617;
-  --color-ink: #03071e;
-  --color-muted: #5b6567;      /* soft grey text (a little darker than Stitch's, for sunlight) */
-  --color-paper: #f8fafa;
-  --color-olive: #9d0208;
-  --color-tangerine: #ffba08;  /* gold: accent numbers on red panels */
+  --color-brand-50: #fbefe9;  --color-brand-100: #f3e4da; --color-brand-500: #b72e0d;
+  --color-brand-600: #170807; --color-brand-700: #170807; --color-brand-800: #5f0502;
+  --color-flame-50: #fbefe9;  --color-flame-100: #f3e4da; --color-flame-500: #db9163;
+  --color-flame-600: #b72e0d; --color-flame-700: #5f0502; --color-flame-800: #170807;
+  --color-ink: #170807;
+  --color-muted: #767676;      /* soft grey text (a little darker than Stitch's, for sunlight) */
+  --color-paper: #ffffff;
+  --color-olive: #4f4b30;
+  --color-tangerine: #d7b29c;  /* gold: accent numbers on red panels */
   --color-sky-ink: #ffffff;    /* headlines on red panels */
 
   --font-display: "Space Grotesk Variable", "Instrument Sans Variable", system-ui, sans-serif;
@@ -167,10 +167,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
   .bk-btn:disabled { opacity: 0.55; }
   /* main action: red */
   .bk-btn-orange, .bk-btn-ink, .bk-liquid-orange { background: var(--color-primary); color: var(--color-on-primary); }
-  .bk-btn-orange:hover, .bk-btn-ink:hover { background: #9d0208; }
+  .bk-btn-orange:hover, .bk-btn-ink:hover { background: #5f0502; }
   /* emergency action: urgent red ("I saw them", "Sighting") */
   .bk-btn-urgent { background: var(--color-urgent); color: #fff; }
-  .bk-btn-urgent:hover { background: #e85d04; }
+  .bk-btn-urgent:hover { background: #5f0502; }
   /* secondary: white with outline */
   .bk-btn-ghost, .bk-btn-line {
     background: var(--color-surface-lowest);
@@ -214,7 +214,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
   .bk-panel .badge-white { background: #fff; color: var(--color-primary); }
   .bk-panel .badge-red { background: var(--color-urgent); border-color: transparent; }
   .bk-panel .badge-live { background: rgb(255 255 255 / 0.14); color: #fff; }
-  .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #ffba08; animation: live-pulse 1.6s ease-out infinite; }
+  .live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #d7b29c; animation: live-pulse 1.6s ease-out infinite; }
   @keyframes live-pulse {
     0% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6); }
     70% { box-shadow: 0 0 0 6px rgb(34 197 94 / 0); }
@@ -263,7 +263,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     transition: border-color var(--t-fast) ease-out, box-shadow var(--t-fast) ease-out;
   }
   .bk-input::placeholder { color: #7a8486; }
-  .bk-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(208 0 0 / 0.15); }
+  .bk-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(183 46 13 / 0.15); }
   .bk-panel .bk-input { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.35); color: #fff; }
 
   .search-pill {
@@ -274,7 +274,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
     border: var(--border);
     box-shadow: var(--shadow-sm);
   }
-  .search-pill:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(208 0 0 / 0.12); }
+  .search-pill:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgb(183 46 13 / 0.12); }
 
   /* small grey label above a value, and numbers in Space Mono */
   .bk-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2px; color: var(--color-on-surface-variant); }
@@ -351,7 +351,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
 /* Old dark-theme text colours (text-white/60 etc.) on the new LIGHT cards:
    turn them into normal grey text. On red panels and coloured buttons they
    stay white. (Plain CSS, so it wins over Tailwind's own classes.) */
-:is(.bk-sheet, .bk-row, .search-pill, main > div > div, main > div > section:not(.bk-panel)) :is([class*="text-white"]):not(:is(.bk-panel, .bk-panel *, .bk-btn-orange, .bk-btn-orange *, .bk-btn-ink, .bk-btn-ink *, .bk-btn-urgent, .bk-btn-urgent *, .bk-chip, .bk-chip *, .badge-red, .badge-red *, .call-tile:first-child *, [class*="bg-black"], [class*="bg-black"] *, [class*="bg-primary"], [class*="bg-primary"] *, [class*="bg-urgent"], [class*="bg-urgent"] *)) {
+:is(.bk-sheet, .bk-row, .search-pill, main > div > div, main > div > section:not(.bk-panel)) :is([class*="text-white"]):not(:is(.bk-panel, .bk-panel *, .bk-btn-orange, .bk-btn-orange *, .bk-btn-ink, .bk-btn-ink *, .bk-btn-urgent, .bk-btn-urgent *, .bk-chip, .bk-chip *, .badge-red, .badge-red *, .call-tile:first-child *, [class*="bg-black"], [class*="bg-black"] *, [class*="bg-primary"], [class*="bg-primary"] *, [class*="bg-urgent"], [class*="bg-urgent"] *, .page-hero, .page-hero *)) {
   color: var(--color-on-surface-variant);
 }
 :is(.bk-sheet, .bk-row, .search-pill) :is([class*="placeholder:text-white"])::placeholder { color: #7a8486; }
@@ -432,7 +432,7 @@ html.high-contrast :is(.bk-btn-urgent, .bk-chip:not(.bk-chip-blue), .call-tile:f
 .lq-pill::before, .glass-pill::before, .chip::before { content: ""; position: absolute; inset: -6px; }
 
 /* the one action that matters most (alerts) gets a slow teal ring */
-@keyframes standout-ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(208 0 0 / 0); } 50% { box-shadow: 0 0 0 6px rgb(208 0 0 / 0.14); } }
+@keyframes standout-ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(183 46 13 / 0); } 50% { box-shadow: 0 0 0 6px rgb(183 46 13 / 0.14); } }
 .standout { animation: standout-ring 2.4s var(--ease-in-out) infinite; }
 
 /* loading: a moving bar at the top + grey placeholders */
@@ -500,24 +500,56 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 }
 
 /* =====================================================================
-   "FIERY RED SUNSET" PALETTE, every colour has one job:
-     #03071e navy        top bar, bottom menu, main text
-     #370617 / #6a040f / #9d0208   dark-to-red gradient of the big cards
-     #d00000 red         main buttons, selected chips, line under the top bar
-     #dc2f02 red-orange  urgent badges + Sighting button
-     #e85d04 orange      urgent map pins, Sighting hover
-     #f48c06 / #faa307   logo waves, accents
-     #ffba08 gold        open menu tab, "Missing" badges, icon circles, live dot
+   NIXTIO "FINANCE MANAGEMENT" STYLE (Dribbble), used across the app:
+     #5F0502 maroon -> #B72E0D red -> #DB9163 orange -> #D7B29C peach
+                     the big gradient header + highlight cards
+     #170807 near-black   main buttons, open menu tab, text
+     #F8F8F8 soft grey    cards (no borders, very round corners)
+     #767676 grey         small text
+     #B72E0D red          urgent things only
    ===================================================================== */
-.top-bar { background: #03071e; border-bottom: 3px solid #d00000; }
+.top-bar { background: #5f0502; border-bottom: 0; }
 .top-bar .text-on-surface { color: #fff; }
-.top-bar .round-btn { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.28); color: #fff; box-shadow: none; }
-.top-bar .round-btn:hover { background: rgb(255 255 255 / 0.16); }
-.top-bar .round-btn[aria-current="page"] { background: #d00000; border-color: #d00000; }
-.nav-bar { background: #03071e; border-top: 3px solid #d00000; }
-.nav-item { color: rgb(255 255 255 / 0.7); }
-.nav-item:hover { color: #fff; }
-.nav-item[aria-current="page"] { color: #ffba08; }
-.bk-panel { background: linear-gradient(160deg, #370617 0%, #6a040f 55%, #9d0208 100%); }
-.bk-notch + .bk-panel { background: linear-gradient(160deg, #9d0208 0%, #d00000 100%); } /* the alerts card under it */
-.icon-circle:not(.icon-circle-white) { color: #6a040f; }
+.top-bar .round-btn { background: rgb(255 255 255 / 0.14); border-color: rgb(255 255 255 / 0.22); color: #fff; box-shadow: none; }
+.top-bar .round-btn:hover { background: rgb(255 255 255 / 0.24); }
+
+/* the big gradient header at the top of a page (continues the top bar) */
+.page-hero {
+  position: relative;
+  margin: -16px -16px 4px;
+  padding: 10px 16px 26px;
+  border-radius: 0 0 36px 36px;
+  background: linear-gradient(180deg, #5f0502 0%, #b72e0d 40%, #db9163 80%, #d7b29c 100%);
+  color: #fff;
+}
+.page-hero .meta { color: rgb(255 255 255 / 0.85); }
+.hero-pill { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  padding: 4px 12px; border-radius: 9999px; font-size: 0.8rem; background: rgb(255 255 255 / 0.18); color: #fff; }
+.page-hero .search-pill { background: rgb(255 255 255 / 0.18); border-color: rgb(255 255 255 / 0.3); box-shadow: none; }
+.page-hero .search-pill input { color: #fff; }
+.page-hero .search-pill input::placeholder { color: rgb(255 255 255 / 0.8); }
+.page-hero .search-pill .icon-circle-white { color: #fff; }
+.page-hero .chip { background: rgb(255 255 255 / 0.18); border-color: transparent; color: #fff; }
+.page-hero .chip[aria-pressed="true"] { background: #fff; color: #5f0502; }
+
+/* soft grey cards, no borders, very round */
+.bk-sheet, .lq-card, .bk-row { background: #f8f8f8; border-color: transparent; box-shadow: none; border-radius: 24px; }
+:is(.bk-sheet, .bk-row) .bk-input { background: #fff; }
+.chip { background: #f8f8f8; border-color: transparent; }
+.chip[aria-pressed="true"] { background: #170807; color: #fff; }
+.icon-circle:not(.icon-circle-white) { background: #fff; color: #5f0502; border-radius: 9999px; }
+.bk-chip-blue { background: #f3e4da; color: #5f0502; }
+
+/* highlight cards: the same warm gradient; the alerts card under it is black */
+.bk-panel { background: linear-gradient(170deg, #5f0502 0%, #b72e0d 60%, #db9163 140%); border: 0; border-radius: 28px; }
+.bk-panel .text-tangerine { color: #ffe1cf; } /* light peach numbers stay readable */
+.bk-notch + .bk-panel { background: #170807; }
+
+/* bottom menu: a floating white pill, the open tab is a black pill */
+.nav-bar { background: transparent; border-top: 0; pointer-events: none; }
+.nav-bar ul { pointer-events: auto; background: #fff; border-radius: 9999px; box-shadow: 0 10px 30px rgb(23 8 7 / 0.16);
+  margin: 0 12px 10px; padding: 6px !important; gap: 4px; }
+.nav-item { color: #767676; border-radius: 9999px; padding: 6px 0; }
+.nav-item:hover { color: #170807; }
+.nav-item[aria-current="page"] { background: #170807; color: #fff; }
+.nav-item[aria-current="page"] .nav-icon { fill-opacity: 0; }

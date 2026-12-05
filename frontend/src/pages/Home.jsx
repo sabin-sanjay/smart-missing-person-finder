@@ -98,34 +98,35 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-3">
-      {/* 1. FIRST THING ON THE PAGE: the "Missing people" heading */}
-      <div className="flex items-center justify-between gap-2 px-0.5">
-        <h2 className="text-[1.5rem] font-semibold">{t('home.casesTitle')}</h2>
-        <span className="meta">{t('home.activeNearby', { count: cases.length })}</span>
-      </div>
+      {/* 1-3. FIRST THING ON THE PAGE: the big gradient header (Nixtio design)
+          with the "Missing people" title, the live count, search and filter chips */}
+      <section className="page-hero flex flex-col gap-3">
+        <span className="hero-pill"><span className="live-dot" />{t('home.activeNearby', { count: cases.length })}</span>
+        <h2 className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.02em] text-white">{t('home.casesTitle')}</h2>
 
-      {/* 2. Search */}
-      <label className="search-pill">
-        <span className="icon-circle icon-circle-white"><Icon name="search" className="w-5 h-5" /></span>
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={t('home.search')}
-          className="w-full bg-transparent outline-none text-[15px] text-on-surface placeholder:text-muted"
-        />
-      </label>
+        {/* Search */}
+        <label className="search-pill">
+          <span className="icon-circle icon-circle-white"><Icon name="search" className="w-5 h-5" /></span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t('home.search')}
+            className="w-full bg-transparent outline-none text-[15px]"
+          />
+        </label>
 
-      {/* 3. Filter chips */}
-      <div ref={filtersRef} className="fade-x flex gap-2 overflow-x-auto pb-0.5" role="group" aria-label={t('home.casesTitle')}>
-        {Object.keys(FILTERS).map((key) => (
-          <button key={key} type="button" onClick={() => setFilter(key)} aria-pressed={filter === key} className="chip shrink-0">
-            {key === 'people' && <Icon name="user" className="w-4 h-4" />}
-            {key === 'pets' && <Icon name="paw" className="w-4 h-4" />}
-            {t(`home.filter${key[0].toUpperCase()}${key.slice(1)}`)}
-          </button>
-        ))}
-      </div>
+        {/* Filter chips */}
+        <div ref={filtersRef} className="fade-x flex gap-2 overflow-x-auto pb-0.5" role="group" aria-label={t('home.casesTitle')}>
+          {Object.keys(FILTERS).map((key) => (
+            <button key={key} type="button" onClick={() => setFilter(key)} aria-pressed={filter === key} className="chip shrink-0">
+              {key === 'people' && <Icon name="user" className="w-4 h-4" />}
+              {key === 'pets' && <Icon name="paw" className="w-4 h-4" />}
+              {t(`home.filter${key[0].toUpperCase()}${key.slice(1)}`)}
+            </button>
+          ))}
+        </div>
+      </section>
 
       {/* 4. Cases. Show ONE of: loading (grey boxes), error, or the cards */}
       {loading && [0, 1].map((n) => <div key={n} className="skeleton h-32" />)}

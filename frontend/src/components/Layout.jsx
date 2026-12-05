@@ -129,9 +129,9 @@ export default function Layout() {
         </div>
       </header>
 
-      {/* The current page appears here. Extra space at the bottom (pb-24)
+      {/* The current page appears here. Extra space at the bottom (pb-28)
           stops the menu from covering the content. */}
-      <main ref={mainRef} className="relative z-[1] flex-1 w-full max-w-xl mx-auto px-4 pt-4 pb-24">
+      <main ref={mainRef} className="relative z-[1] flex-1 w-full max-w-xl mx-auto px-4 pt-4 pb-28">
         {waiting > 0 && (
           <div className="bk-row !p-3 mb-3 text-sm">
             <span>📶 {t('report.queued', { count: waiting })}</span>
@@ -144,8 +144,8 @@ export default function Layout() {
         </div>
       </main>
 
-      {/* Bottom menu (Lookout design): a white bar along the bottom edge with
-          3 tabs, icon + label. The open tab is red with a filled icon. */}
+      {/* Bottom menu (Nixtio design): a floating white pill with
+          3 tabs, icon + label. The open tab is a black pill. */}
       <nav
         aria-label="Primary navigation"
         className="nav-bar fixed inset-x-0 bottom-0 z-30"
