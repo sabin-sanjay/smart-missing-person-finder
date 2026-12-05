@@ -77,7 +77,7 @@ export async function drawCard(card, words) {
   ctx.fillText(words.title.toUpperCase(), 56, 84)
   ctx.font = `400 26px ${SANS}`
   ctx.fillStyle = 'rgba(255,255,255,0.75)'
-  ctx.fillText('Lumen', 56, 120)
+  ctx.fillText('Seen', 56, 120)
 
   // name
   ctx.fillStyle = '#ffffff'

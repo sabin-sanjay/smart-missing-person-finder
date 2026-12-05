@@ -30,7 +30,7 @@ export default function SharePosterButton({ c, className = '' }) {
           ? [t(`pets.sp_${c.species || 'other'}`), c.breed, c.colour].filter(Boolean).join(' · ')
           : c.gender ? t(`gender.${c.gender}`) : '',
       }, url)
-      const fileName = `lumen-missing-${c.full_name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.jpg`
+      const fileName = `seen-missing-${c.full_name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.jpg`
       const file = new File([blob], fileName, { type: 'image/jpeg' })
       const text = t('poster.shareText', { name: c.full_name, place: c.last_seen_address || '—', url })
 

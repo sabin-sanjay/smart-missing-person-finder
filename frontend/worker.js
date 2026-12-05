@@ -40,13 +40,13 @@ export default {
     const title = c.status === 'found' ? `Found: ${name}` : `MISSING: ${name}`
     const description = c.status === 'found'
       ? 'Reunited. Thank you to everyone who helped look.'
-      : `Last seen${c.last_seen_address ? ` near ${c.last_seen_address}` : ''}. Seen this person? Tap to report a sighting on Lumen.`
+      : `Last seen${c.last_seen_address ? ` near ${c.last_seen_address}` : ''}. Have you seen this person? Tap to report a sighting on Seen.`
     const image = c.photo_path
       ? `${env.SUPABASE_URL}/storage/v1/object/public/case-photos/${c.photo_path}`
       : `${url.origin}/pwa-512x512.png`
 
     const tags = [
-      ['og:type', 'website'], ['og:site_name', 'Lumen'], ['og:url', url.href],
+      ['og:type', 'website'], ['og:site_name', 'Seen'], ['og:url', url.href],
       ['og:title', title], ['og:description', description], ['og:image', image],
       ['twitter:card', 'summary_large_image'], ['twitter:title', title],
       ['twitter:description', description], ['twitter:image', image],
@@ -54,7 +54,7 @@ export default {
 
     return new HTMLRewriter()
       .on('meta[property^="og:"]', { element(el) { el.remove() } })   // drop the home page's default preview
-      .on('title', { element(el) { el.setInnerContent(`${escape(title)} · Lumen`, { html: true }) } })
+      .on('title', { element(el) { el.setInnerContent(`${escape(title)} · Seen`, { html: true }) } })
       .on('meta[name="description"]', { element(el) { el.setAttribute('content', description) } })
       .on('head', { element(el) { el.append(tags, { html: true }) } })
       .transform(page)

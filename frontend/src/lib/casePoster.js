@@ -1,5 +1,5 @@
 // casePoster.js: draws a "MISSING" poster for one case, as a JPEG picture,
-// in the Lumen style (red panels, ruby chip, photo, details, QR code).
+// in the Seen style (red panels, ruby chip, photo, details, QR code).
 // The QR code opens the case page, where people can report a sighting.
 //
 // Everything is drawn on the phone (an invisible <canvas>). Nothing is uploaded.
@@ -103,7 +103,7 @@ export async function makePoster(c, words, url) {
   ctx.fillStyle = PAPER
   ctx.fillRect(0, 0, W, H)
 
-  // ---- Top olive panel: MISSING chip, "Please help find", Lumen ----
+  // ---- Top olive panel: MISSING chip, "Please help find", Seen ----
   olivePanel(ctx, 40, 40, W - 80, 230, 56)
   ctx.font = `700 30px ${MONO}`
   const chip = words.missing.toUpperCase()
@@ -118,7 +118,7 @@ export async function makePoster(c, words, url) {
   ctx.font = `400 34px ${SANS}`
   ctx.fillStyle = 'rgba(255,255,255,0.85)'
   ctx.textAlign = 'right'
-  ctx.fillText('Lumen', W - 88, 113)
+  ctx.fillText('Seen', W - 88, 113)
   ctx.textAlign = 'left'
   ctx.font = `400 64px ${SANS}`
   ctx.fillStyle = SKY

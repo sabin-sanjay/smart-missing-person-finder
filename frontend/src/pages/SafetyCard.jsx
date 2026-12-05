@@ -56,7 +56,7 @@ export default function SafetyCard() {
         <section className="space-y-3">
           <img src={image} alt={t('safety.cardTitle')} className="w-full rounded-[1.4rem] border border-white/20" />
           <div className="grid grid-cols-2 gap-2">
-            <a href={image} download={`safety-card-${card.name || 'lumen'}.png`} className="bk-btn bk-btn-orange">{t('safety.download')}</a>
+            <a href={image} download={`safety-card-${card.name || 'seen'}.png`} className="bk-btn bk-btn-orange">{t('safety.download')}</a>
             <button type="button" onClick={print} className="bk-btn bk-btn-ghost">{t('safety.print')}</button>
           </div>
         </section>

@@ -68,7 +68,7 @@ export default function Layout() {
     { to: '/post', label: t('nav.post'), icon: 'addCircle' },
   ]
 
-  // The name in the top bar, next to the Lumen logo (like "Live Map" in the design)
+  // The name in the top bar, next to the Seen logo (like "Live Map" in the design)
   const pageTitle =
     pathname === '/' ? t('nav.browse')
     : pathname === '/map' ? t('home.liveMap')
@@ -83,13 +83,13 @@ export default function Layout() {
     <div className="min-h-dvh flex flex-col">
       <div className="lq-backdrop" aria-hidden="true" />
 
-      {/* Top bar (Lookout design): Lumen logo + the page name on the left;
+      {/* Top bar (Lookout design): Seen logo + the page name on the left;
           round outlined buttons on the right: text size, language, account.
           "sticky top-0" keeps it on screen while you scroll. */}
       <header className="top-bar sticky top-0 z-20" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
         <div className="flex items-center justify-between gap-2 max-w-xl mx-auto px-4 pt-4 pb-3">
           <NavLink to="/" className="flex items-center gap-2 min-w-0" aria-label={t('app.title')}>
-            {/* the Lumen logo (public/logo.svg, under 1 KB) */}
+            {/* the Seen logo (public/logo.svg, under 1 KB) */}
             <img src="/logo.svg" alt="" width="32" height="32" className="w-8 h-8 shrink-0" />
             <span key={pageTitle} className="icon-swap font-display text-[1.25rem] font-semibold leading-[26px] text-on-surface truncate">{pageTitle}</span>
           </NavLink>

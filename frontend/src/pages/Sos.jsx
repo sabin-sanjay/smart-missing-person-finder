@@ -1,4 +1,4 @@
-// Sos.jsx: the page that opens when someone scans a Lumen safety card.
+// Sos.jsx: the page that opens when someone scans a Seen safety card.
 // Works for anyone (no login, no app needed): shows the person's name, big
 // buttons to call their family, the note, and 112.
 

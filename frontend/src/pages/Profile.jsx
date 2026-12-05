@@ -158,7 +158,7 @@ function DeleteAccount({ signOut }) {
   const [error, setError] = useState('')
 
   async function remove() {
-    if (!window.confirm('Delete your Lumen account for good? This removes your login, profile and alert settings. It cannot be undone.')) return
+    if (!window.confirm('Delete your Seen account for good? This removes your login, profile and alert settings. It cannot be undone.')) return
     setBusy(true)
     setError('')
     try {

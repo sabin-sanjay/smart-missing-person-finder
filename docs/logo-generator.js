@@ -1,7 +1,7 @@
-// FINAL Lumen logo: "MOON FACE" (black and white only, colour can be added later).
+// FINAL Seen logo: "MOON FACE" (black and white only, colour can be added later).
 // At first glance: a crescent moon and a star in the night.
 // Look again: the moon's inner edge is a face in profile, gazing at the star:
-// someone searching the dark for the person they love. Lumen (light) = the star.
+// someone searching the dark for the person they love. The star = the person, finally seen.
 const fs = require('fs')
 const { chromium } = require('../pw/node_modules/playwright-core')
 function smooth(pts) {

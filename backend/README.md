@@ -1,5 +1,5 @@
 ---
-title: Lumen API
+title: Seen API
 emoji: 🔎
 colorFrom: blue
 colorTo: red
@@ -8,9 +8,9 @@ app_port: 7860
 pinned: false
 ---
 
-# Lumen: backend
+# Seen: backend
 
-FastAPI server for the Lumen app:
+FastAPI server for the Seen app:
 
 - **Face matching** (DeepFace, Facenet512): compares sighting photos with case photos,
   and searches active cases by photo (`POST /faces/search`).
