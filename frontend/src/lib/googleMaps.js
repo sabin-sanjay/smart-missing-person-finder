@@ -3,7 +3,7 @@
 // The key comes from frontend/.env:  VITE_GOOGLE_MAPS_KEY=...
 // A Google Maps *browser* key is public by design (it ends up in the page,
 // like the Firebase web key). What keeps it safe is the restriction you set
-// in Google Cloud: "Websites" -> only lumen.sabin-sanjay.workers.dev and localhost.
+// in Google Cloud: "Websites" -> only seen.sabin-sanjay.workers.dev and localhost.
 //
 // No key?  hasGoogleMaps is false and the app uses the free OpenStreetMap map.
 

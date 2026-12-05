@@ -1,6 +1,6 @@
 // worker.js: runs on Cloudflare in front of the app.
 //
-// LINK PREVIEWS: when a case link (https://lumen.../case/<id>) is shared on
+// LINK PREVIEWS: when a case link (https://seen.../case/<id>) is shared on
 // WhatsApp, Telegram, Facebook..., those apps read the page's "og:" tags to
 // draw a preview card. The app itself is drawn by JavaScript, which those
 // apps don't run, so here we add the tags ourselves: the person's name, a

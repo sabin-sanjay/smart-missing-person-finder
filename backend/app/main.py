@@ -79,7 +79,9 @@ app = FastAPI(title="Seen: backend", lifespan=lifespan)
 # testing addresses (localhost and home Wi-Fi addresses like 192.168.x.x).
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[config.APP_URL],
+    # (the old address lumen.sabin-sanjay.workers.dev now forwards to the new
+    # one, but people with the old app still open may call us from it for a while)
+    allow_origins=[config.APP_URL, "https://lumen.sabin-sanjay.workers.dev"],
     allow_origin_regex=r"https?://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?",
     allow_methods=["*"],
     allow_headers=["*"],

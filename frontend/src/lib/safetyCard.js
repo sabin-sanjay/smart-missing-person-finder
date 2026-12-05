@@ -2,7 +2,7 @@
 //
 // PRIVATE BY DESIGN: the details (name, family phone, note) are NOT saved on
 // any server. They are packed into the QR code's own link, after the "#":
-//   https://lumen.../sos#eyJuIjoiQXJ1bi...
+//   https://seen.../sos#eyJuIjoiQXJ1bi...
 // Browsers never send the part after "#" to a server, so only the person
 // who scans the card sees it.
 
