@@ -1,22 +1,23 @@
-// FINAL Lumen logo: "the Constellation Pin".
-//  - a map pin (where someone was last seen)...
-//  - ...drawn as a constellation of connected dots (the community: many
-//    helpers linked together, searching as one)
-//  - one bright star in the middle (the person they find; "Lumen" = light)
+// FINAL Lumen logo: "the Diya".
+//  - a diya, the Indian oil lamp: "Lumen" = light, lighting the way home
+//  - its flame is a map pin with a hole: light + location in one shape
+//  - a warm glow behind the flame: hope
 // Colours: the app's maroon -> red -> orange gradient (Nixtio design).
 const fs = require('fs')
 const { chromium } = require('../pw/node_modules/playwright-core')
 const defs = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5F0502"/><stop offset=".55" stop-color="#B72E0D"/><stop offset="1" stop-color="#DB9163"/></linearGradient>
-<radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`
-const pts = [[256,70],[338,96],[392,164],[398,248],[360,330],[306,404],[256,462],[206,404],[152,330],[114,248],[120,164],[174,96]]
-const ring = pts.map((p, i) => { const q = pts[(i + 1) % pts.length]; return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>` }).join('')
-const spokes = [0, 3, 6, 9].map(i => `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="256" y2="236" stroke-opacity=".5"/>`).join('')
-const dots = pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 === 0 ? 22 : 15}" fill="#fff"/>`).join('')
-const r = 84, cx = 256, cy = 236
-const star = `<path d="M${cx} ${cy - r} Q${cx + r * .17} ${cy - r * .17} ${cx + r} ${cy} Q${cx + r * .17} ${cy + r * .17} ${cx} ${cy + r} Q${cx - r * .17} ${cy + r * .17} ${cx - r} ${cy} Q${cx - r * .17} ${cy - r * .17} ${cx} ${cy - r} Z" fill="#fff"/>`
+<radialGradient id="glow"><stop offset="0" stop-color="#FFE1B8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE1B8" stop-opacity="0"/></radialGradient></defs>`
 function mark(s) {
   const o = 256 * (1 - s)
-  return `<g transform="translate(${o} ${o}) scale(${s})"><g stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-opacity=".9">${ring}${spokes}</g>${dots}<circle cx="${cx}" cy="${cy}" r="120" fill="url(#glow)"/>${star}</g>`
+  return `<g transform="translate(${o} ${o}) scale(${s})">
+    <circle cx="256" cy="214" r="160" fill="url(#glow)"/>
+    <path d="M256 56 C304 132 336 182 336 232 A80 80 0 0 1 176 232 C176 182 208 132 256 56 Z" fill="#fff"/>
+    <circle cx="256" cy="234" r="32" fill="#B72E0D"/>
+    <path d="M88 330 L424 330 Q412 448 256 456 Q100 448 88 330 Z" fill="#fff"/>
+    <path d="M420 330 L466 306 Q456 354 408 368 Z" fill="#fff"/>
+    <path d="M88 330 L424 330" stroke="#D7B29C" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="192" cy="384" r="12" fill="#B72E0D"/><circle cx="256" cy="398" r="12" fill="#B72E0D"/><circle cx="320" cy="384" r="12" fill="#B72E0D"/>
+  </g>`
 }
 const svg = (s, round) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${defs}<rect width="512" height="512" ${round ? 'rx="112"' : ''} fill="url(#g)"/>${mark(s)}</svg>`
 const files = { 'logo.svg': svg(0.92, true), 'logo-square.svg': svg(0.92, false), 'logo-maskable.svg': svg(0.7, false) }
