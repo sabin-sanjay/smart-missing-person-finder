@@ -1,0 +1,16 @@
+const { chromium } = require('playwright-core')
+;(async () => {
+  const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
+  const p = await b.newPage({ viewport: { width: 400, height: 860 } })
+  const errs = []; p.on('pageerror', e => errs.push(e.message))
+  await p.goto('https://lumen.sabin-sanjay.workers.dev/pets', { waitUntil: 'networkidle' })
+  await p.waitForTimeout(1500)
+  console.log('pets page:', (await p.locator('h2').first().innerText()), '|', (await p.getByText('Report a lost pet').count()) > 0 ? 'report button OK' : 'NO BUTTON')
+  await p.screenshot({ path: 'pets.png' })
+  await p.goto('https://lumen.sabin-sanjay.workers.dev/', { waitUntil: 'networkidle' })
+  console.log('home shortcut:', (await p.getByText('Lost pets').count()) > 0 ? 'OK' : 'missing')
+  const href = await p.locator('a[href^="/case/"]').first().getAttribute('href').catch(() => null)
+  if (href) { await p.goto('https://lumen.sabin-sanjay.workers.dev' + href, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500); console.log('case page:', (await p.locator('h2').first().innerText()).slice(0, 40)) }
+  console.log('errors:', errs.length ? errs : 'none')
+  await b.close()
+})()

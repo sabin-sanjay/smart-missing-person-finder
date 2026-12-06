@@ -27,3 +27,6 @@ Thumbs.db
 
 # Downloaded helper programs (e.g. cloudflared.exe)
 backend/tools/
+
+# helper tools: installed packages
+tools/**/node_modules/

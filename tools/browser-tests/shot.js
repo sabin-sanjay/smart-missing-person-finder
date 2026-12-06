@@ -1,0 +1,11 @@
+const { chromium } = require('playwright-core')
+;(async () => {
+  const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
+  const p = await b.newPage({ viewport: { width: 400, height: 860 } })
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message))
+  await p.goto(process.argv[2], { waitUntil: 'networkidle', timeout: 30000 })
+  await p.waitForTimeout(1500)
+  await p.screenshot({ path: process.argv[3], fullPage: true })
+  console.log('errors:', errs.length ? errs : 'none')
+  await b.close()
+})()

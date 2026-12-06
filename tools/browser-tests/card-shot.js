@@ -1,0 +1,17 @@
+const { chromium } = require('playwright-core')
+;(async () => {
+  const b = await chromium.launch({ channel: 'msedge' })
+  const p = await b.newPage({ viewport: { width: 390, height: 900 } })
+  for (let i = 0; i < 20; i++) { try { await p.goto('http://localhost:4173/safety-card', { waitUntil: 'load' }); break } catch { await new Promise(r => setTimeout(r, 1000)) } }
+  await p.waitForTimeout(2500)
+  const inputs = p.locator('form input')
+  await inputs.nth(0).fill('Arun Kumar'); await inputs.nth(1).fill('8')
+  await inputs.nth(2).fill('Priya (mother)'); await inputs.nth(3).fill('+91 98765 43210'); await inputs.nth(4).fill('+91 91234 56789')
+  await p.locator('form button[type=submit]').click()
+  await p.waitForTimeout(2500)
+  const src = await p.locator('section img').first().getAttribute('src')
+  const data = await p.evaluate(async (u) => { const r = await fetch(u); const bl = await r.blob(); return await new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.readAsDataURL(bl) }) }, src)
+  require('fs').writeFileSync('../crystal/card.png', Buffer.from(data.split(',')[1], 'base64'))
+  await p.screenshot({ path: '../crystal/card-page.png', fullPage: true })
+  await b.close()
+})()
