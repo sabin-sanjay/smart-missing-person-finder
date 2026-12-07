@@ -1,0 +1,18 @@
+const { chromium } = require('playwright-core')
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+;(async () => {
+  const b = await chromium.launch({ channel: 'msedge' })
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
+  const p = await ctx.newPage()
+  await p.goto('http://localhost:4173/', { waitUntil: 'load', timeout: 90000 }); await wait(6000)
+  const links = await p.locator('a[href^="/case/"]').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href')))])
+  console.log(links)
+  await p.goto('http://localhost:4173' + links[1], { waitUntil: 'load', timeout: 90000 }); await wait(6000)
+  await p.screenshot({ path: '../ppt/shots/case.png' })
+  await p.goto('http://localhost:4173/map', { waitUntil: 'load', timeout: 90000 })
+  for (let i = 0; i < 40; i++) { const n = await p.locator('img.leaflet-tile-loaded').count(); if (n >= 6) break; await wait(1500) }
+  await wait(3000)
+  console.log('tiles', await p.locator('img.leaflet-tile-loaded').count())
+  await p.screenshot({ path: '../ppt/shots/map.png' })
+  await b.close()
+})()
