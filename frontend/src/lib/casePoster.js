@@ -1,5 +1,6 @@
 // casePoster.js: draws a "MISSING" poster for one case, as a JPEG picture,
-// in the Seen style (red panels, ruby chip, photo, details, QR code).
+// in the app's style: maroon -> red -> peach gradient panels (same as the Browse
+// header and the safety card), Seen logo, photo, details, QR code.
 // The QR code opens the case page, where people can report a sighting.
 //
 // Everything is drawn on the phone (an invisible <canvas>). Nothing is uploaded.
@@ -10,14 +11,16 @@ import { casePhotoUrl } from './supabase'
 
 const W = 1080
 const H = 1350
-const PAPER = '#f9eceb'
-const INK = '#161214'
-const MUTED = '#7b5f64'
-const OLIVE = '#141113'
-const SKY = '#fff3f2'
-const ORANGE = '#dc3441'
-const SANS = '"Figtree Variable", system-ui, "Noto Sans Devanagari", sans-serif'
-const MONO = '"Figtree Variable", system-ui, sans-serif'
+// the app's colours (see index.css)
+const PAPER = '#ffffff'
+const INK = '#170807'    // near-black text
+const MUTED = '#767676'  // grey text
+const CREAM = '#ffe1cf'  // light text on the red panels
+// the app's fonts (loaded in main.jsx); Indian-language fonts as backup
+const LANG = '"Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Malayalam", "Noto Sans Telugu", system-ui, sans-serif'
+const HEAD = `"Space Grotesk Variable", "Instrument Sans Variable", ${LANG}`
+const SANS = `"Instrument Sans Variable", ${LANG}`
+const MONO = `"Space Mono", ui-monospace, monospace`
 
 // Rounded rectangle path
 function rounded(ctx, x, y, w, h, r) {
@@ -25,17 +28,16 @@ function rounded(ctx, x, y, w, h, r) {
   ctx.roundRect(x, y, w, h, r)
 }
 
-// A black glass panel: black + red glow in the corner + soft top sheen
-function olivePanel(ctx, x, y, w, h, r) {
+// A panel in the app's warm gradient (maroon -> red -> peach) + soft top sheen
+function warmPanel(ctx, x, y, w, h, r) {
   ctx.save()
   rounded(ctx, x, y, w, h, r)
   ctx.clip()
-  ctx.fillStyle = OLIVE
-  ctx.fillRect(x, y, w, h)
-  const glow = ctx.createRadialGradient(x, y, 0, x, y, w * 0.6)
-  glow.addColorStop(0, 'rgba(200,22,34,0.6)')
-  glow.addColorStop(1, 'rgba(200,22,34,0)')
-  ctx.fillStyle = glow
+  const bg = ctx.createLinearGradient(x, y, x + w * 0.9, y + h * 1.6)
+  bg.addColorStop(0, '#5f0502')
+  bg.addColorStop(0.5, '#b72e0d')
+  bg.addColorStop(1, '#db9163')
+  ctx.fillStyle = bg
   ctx.fillRect(x, y, w, h)
   const sheen = ctx.createLinearGradient(0, y, 0, y + h * 0.5)
   sheen.addColorStop(0, 'rgba(255,255,255,0.16)')
@@ -71,6 +73,16 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
 
 // Load the case photo as something the canvas can draw.
 // "?poster=1" skips the offline photo copy (that copy can't be drawn on a canvas).
+// the Seen logo (public/seen-logo.svg) for the top corner
+function loadLogo() {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => resolve(null)
+    img.src = '/seen-logo.svg'
+  })
+}
+
 async function loadPhoto(photoPath) {
   if (!photoPath) return null
   try {
@@ -92,9 +104,10 @@ async function loadPhoto(photoPath) {
 export async function makePoster(c, words, url) {
   // Make sure the fonts are ready before drawing text with them
   await Promise.all([
-    document.fonts.load(`400 40px ${SANS}`), document.fonts.load(`600 40px ${SANS}`),
-    document.fonts.load(`500 30px ${MONO}`),
+    document.fonts.load(`700 40px ${HEAD}`), document.fonts.load(`400 40px ${SANS}`),
+    document.fonts.load(`600 40px ${SANS}`), document.fonts.load(`700 30px ${MONO}`),
   ]).catch(() => {})
+  const logo = await loadLogo()
 
   const canvas = document.createElement('canvas')
   canvas.width = W
@@ -103,32 +116,35 @@ export async function makePoster(c, words, url) {
   ctx.fillStyle = PAPER
   ctx.fillRect(0, 0, W, H)
 
-  // ---- Top olive panel: MISSING chip, "Please help find", Seen ----
-  olivePanel(ctx, 40, 40, W - 80, 230, 56)
-  ctx.font = `700 30px ${MONO}`
+  // ---- Top panel: MISSING chip, "Please help find", Seen logo ----
+  warmPanel(ctx, 40, 40, W - 80, 230, 56)
+  ctx.font = `700 30px ${HEAD}`
   const chip = words.missing.toUpperCase()
   const chipW = ctx.measureText(chip).width + 48
-  const chipGrad = ctx.createLinearGradient(0, 84, 0, 140)
-  chipGrad.addColorStop(0, '#f2646c'); chipGrad.addColorStop(1, '#b41f2e')
-  ctx.fillStyle = chipGrad
-  rounded(ctx, 88, 84, chipW, 56, 16); ctx.fill()
+  ctx.fillStyle = INK // near-black pill, like the app's main buttons
+  rounded(ctx, 88, 84, chipW, 56, 28); ctx.fill()
   ctx.fillStyle = '#fff'
   ctx.textBaseline = 'middle'
   ctx.fillText(chip, 112, 113)
-  ctx.font = `400 34px ${SANS}`
-  ctx.fillStyle = 'rgba(255,255,255,0.85)'
+  // Seen logo + name in the top-right corner
+  ctx.font = `700 34px ${HEAD}`
   ctx.textAlign = 'right'
+  ctx.fillStyle = '#fff'
   ctx.fillText('Seen', W - 88, 113)
+  if (logo) {
+    const lx = W - 88 - ctx.measureText('Seen').width - 74
+    ctx.save(); rounded(ctx, lx, 85, 58, 58, 14); ctx.clip()
+    ctx.drawImage(logo, lx, 85, 58, 58); ctx.restore()
+  }
   ctx.textAlign = 'left'
-  ctx.font = `400 64px ${SANS}`
-  ctx.fillStyle = SKY
-  ctx.fillText(words.helpFind, 88, 210)
+  ctx.font = `700 64px ${HEAD}`
+  ctx.fillText(words.helpFind, 88, 210, W - 176)
 
   // ---- Photo (fills its box, cropped from the middle) ----
   const px = 40, py = 300, pw = W - 80, ph = 500
   ctx.save()
   rounded(ctx, px, py, pw, ph, 56); ctx.clip()
-  ctx.fillStyle = '#e4e2da'
+  ctx.fillStyle = '#f3e4da'
   ctx.fillRect(px, py, pw, ph)
   const photo = await loadPhoto(c.photo_path)
   if (photo) {
@@ -136,7 +152,7 @@ export async function makePoster(c, words, url) {
     const dw = photo.width * scale, dh = photo.height * scale
     ctx.drawImage(photo, px + (pw - dw) / 2, py + (ph - dh) / 2.6, dw, dh)
   } else {
-    ctx.fillStyle = '#b9b6ab'
+    ctx.fillStyle = '#d7b29c'
     ctx.beginPath(); ctx.arc(W / 2, py + 230, 90, 0, Math.PI * 2); ctx.fill()
     ctx.beginPath(); ctx.ellipse(W / 2, py + 470, 190, 130, 0, Math.PI, 0); ctx.fill()
   }
@@ -145,12 +161,12 @@ export async function makePoster(c, words, url) {
   // ---- Name and details ----
   ctx.textBaseline = 'alphabetic'
   ctx.fillStyle = INK
-  ctx.font = `600 78px ${SANS}`
-  ctx.fillText(c.full_name, 56, 890)
-  ctx.font = `500 32px ${MONO}`
+  ctx.font = `700 78px ${HEAD}`
+  ctx.fillText(c.full_name, 56, 890, W - 112) // a long name is squeezed, never cut off
+  ctx.font = `700 30px ${MONO}`
   ctx.fillStyle = MUTED
   const facts = [c.age != null && `${c.age} yrs`, words.gender, c.height_cm && `${c.height_cm} cm`].filter(Boolean).join(' · ')
-  ctx.fillText(facts, 58, 938)
+  ctx.fillText(facts, 58, 938, W - 116)
 
   ctx.font = `400 34px ${SANS}`
   ctx.fillStyle = INK
@@ -165,8 +181,8 @@ export async function makePoster(c, words, url) {
     wrapText(ctx, c.description, 56, y + 2, W - 112, 40, Math.min(2, room))
   }
 
-  // ---- Bottom olive panel: QR code + how to report ----
-  olivePanel(ctx, 40, by, W - 80, 210, 56)
+  // ---- Bottom panel: QR code + how to report ----
+  warmPanel(ctx, 40, by, W - 80, 210, 56)
   const qr = encode(url, { ecc: 'M', border: 2 })
   const box = 170, cell = box / qr.size
   ctx.fillStyle = '#fff'
@@ -175,15 +191,14 @@ export async function makePoster(c, words, url) {
   qr.data.forEach((row, r) => row.forEach((on, col) => {
     if (on) ctx.fillRect(72 + col * cell, by + 20 + r * cell, Math.ceil(cell), Math.ceil(cell))
   }))
-  ctx.fillStyle = SKY
-  ctx.font = `400 46px ${SANS}`
-  ctx.fillText(words.seen, 280, by + 78)
   ctx.fillStyle = '#fff'
-  ctx.font = `400 30px ${SANS}`
-  ctx.fillText(words.scan, 280, by + 124)
-  ctx.fillStyle = '#ffc2bd'
-  ctx.font = `600 28px ${MONO}`
-  ctx.fillText(words.emergency.toUpperCase(), 280, by + 172)
+  ctx.font = `700 46px ${HEAD}`
+  ctx.fillText(words.seen, 280, by + 78, W - 340)
+  ctx.font = `500 30px ${SANS}`
+  ctx.fillText(words.scan, 280, by + 124, W - 340)
+  ctx.fillStyle = CREAM
+  ctx.font = `700 28px ${MONO}`
+  ctx.fillText(words.emergency.toUpperCase(), 280, by + 172, W - 340)
 
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9))
 }

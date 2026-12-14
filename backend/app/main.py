@@ -15,6 +15,8 @@ Start it on your computer (from the backend folder, with the venv active):
 
 import asyncio
 import logging
+
+import httpx
 import secrets
 import time
 from collections import defaultdict
@@ -49,6 +51,11 @@ async def run_worker_once() -> dict:
         for name, job in jobs:
             try:
                 result[name] = await job()
+            except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout) as e:
+                # No internet (or Supabase not reachable): just one short line,
+                # not a long error report. The next round tries again by itself.
+                log.warning("%s round skipped: no internet connection, will retry", name)
+                result[name] = {"error": "no internet: " + str(e)[:100]}
             except Exception as e:
                 log.exception("%s round failed", name)
                 result[name] = {"error": str(e)[:300]}
